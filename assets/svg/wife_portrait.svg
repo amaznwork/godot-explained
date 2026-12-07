@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
     <radialGradient id="portraitBg" cx="50%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#fff9ec"/>
-      <stop offset="65%" stop-color="#f5e6cc"/>
-      <stop offset="100%" stop-color="#e7d0ae"/>
+      <stop offset="0%" stop-color="#f5ebda"/>
+      <stop offset="65%" stop-color="#e3d2b6"/>
+      <stop offset="100%" stop-color="#cfb896"/>
     </radialGradient>
     <radialGradient id="wifeCheek" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f28585" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#f28585" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#e37c7c" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#e37c7c" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="wifeHeadClip">
       <path d="M 512 240 C 646 238, 742 332, 740 462 C 738 594, 642 688, 512 688 C 382 688, 286 594, 284 462 C 282 332, 378 242, 512 240 Z"/>
@@ -17,25 +17,24 @@
     </clipPath>
   </defs>
 
-  <!-- Warm Nostalgic Backdrop -->
   <rect width="1024" height="1024" fill="url(#portraitBg)"/>
 
   <!-- Soft Botanical Corner Accents -->
-  <g opacity="0.55">
-    <circle cx="152" cy="176" r="24" fill="#e8b832"/>
-    <circle cx="184" cy="196" r="22" fill="#e8b832"/>
-    <circle cx="150" cy="218" r="22" fill="#e8b832"/>
-    <circle cx="124" cy="196" r="22" fill="#e8b832"/>
-    <circle cx="154" cy="196" r="14" fill="#fff8e3"/>
+  <g opacity="0.45">
+    <circle cx="152" cy="176" r="24" fill="#c99c38"/>
+    <circle cx="184" cy="196" r="22" fill="#c99c38"/>
+    <circle cx="150" cy="218" r="22" fill="#c99c38"/>
+    <circle cx="124" cy="196" r="22" fill="#c99c38"/>
+    <circle cx="154" cy="196" r="14" fill="#f5ebda"/>
 
-    <circle cx="870" cy="210" r="20" fill="#d9827e"/>
-    <circle cx="898" cy="228" r="18" fill="#d9827e"/>
-    <circle cx="868" cy="248" r="18" fill="#d9827e"/>
-    <circle cx="844" cy="228" r="18" fill="#d9827e"/>
-    <circle cx="870" cy="228" r="12" fill="#fff8e3"/>
+    <circle cx="870" cy="210" r="20" fill="#bd726e"/>
+    <circle cx="898" cy="228" r="18" fill="#bd726e"/>
+    <circle cx="868" cy="248" r="18" fill="#bd726e"/>
+    <circle cx="844" cy="228" r="18" fill="#bd726e"/>
+    <circle cx="870" cy="228" r="12" fill="#f5ebda"/>
   </g>
 
-  <!-- Back Curly Silver-Grey Hair Volume + Top Bun -->
+  <!-- Curly Silver-Grey Hair Volume + Top Bun -->
   <path d="M 512 108
            C 574 106, 622 146, 616 206
            C 696 208, 774 266, 782 346
@@ -46,67 +45,49 @@
            C 202 466, 200 388, 242 346
            C 250 266, 328 208, 408 206
            C 402 146, 450 110, 512 108 Z"
-        fill="#c8cdd6" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Soft hair curl highlights -->
-  <path d="M 454 152 C 490 132, 540 134, 570 156" fill="none" stroke="#eef1f6" stroke-width="14" stroke-linecap="round" opacity="0.8"/>
-  <path d="M 248 410 C 234 446, 242 486, 266 508" fill="none" stroke="#9aa1ad" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
-  <path d="M 776 410 C 790 446, 782 486, 758 508" fill="none" stroke="#9aa1ad" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+        fill="#bcc1cb" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 454 152 C 490 132, 540 134, 570 156" fill="none" stroke="#e4e7ee" stroke-width="14" stroke-linecap="round" opacity="0.75"/>
 
-  <!-- Yellow Knit Cardigan & Purple Blouse -->
-  <path d="M 160 1024 C 174 824, 232 714, 364 686 L 660 686 C 792 714, 850 824, 864 1024 Z"
-        fill="#ebb934"/>
+  <!-- Warm Mustard Cardigan & Muted Purple Blouse -->
+  <path d="M 160 1024 C 174 824, 232 714, 364 686 L 660 686 C 792 714, 850 824, 864 1024 Z" fill="#cfa238"/>
   <g clip-path="url(#cardiganClip)">
-    <!-- Purple Blouse V-Center -->
-    <path d="M 382 682 L 512 968 L 642 682 Z" fill="#7c5aa6" stroke="#1a1618" stroke-width="12" stroke-linejoin="round"/>
-    <!-- Cardigan Ribbed Trim & Buttons -->
-    <path d="M 358 682 L 496 1024" fill="none" stroke="#d49e1c" stroke-width="26"/>
-    <path d="M 666 682 L 528 1024" fill="none" stroke="#d49e1c" stroke-width="26"/>
-    <circle cx="446" cy="836" r="15" fill="#6b4522" stroke="#1a1618" stroke-width="7"/>
-    <circle cx="478" cy="924" r="15" fill="#6b4522" stroke="#1a1618" stroke-width="7"/>
-    <!-- Subtle Cel-Shading on Cardigan -->
-    <path d="M 754 700 C 786 820, 800 940, 800 1024 L 880 1024 L 880 700 Z" fill="#1a1618" opacity="0.12"/>
+    <path d="M 382 682 L 512 968 L 642 682 Z" fill="#6f5391" stroke="#1a1618" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M 358 682 L 496 1024" fill="none" stroke="#b58926" stroke-width="26"/>
+    <path d="M 666 682 L 528 1024" fill="none" stroke="#b58926" stroke-width="26"/>
+    <circle cx="446" cy="836" r="15" fill="#5c3b1e" stroke="#1a1618" stroke-width="7"/>
+    <circle cx="478" cy="924" r="15" fill="#5c3b1e" stroke="#1a1618" stroke-width="7"/>
+    <path d="M 754 700 C 786 820, 800 940, 800 1024 L 880 1024 L 880 700 Z" fill="#1a1618" opacity="0.14"/>
   </g>
   <path d="M 160 1024 C 174 824, 232 714, 364 686 L 660 686 C 792 714, 850 824, 864 1024"
         fill="none" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Neck -->
+  <!-- Neck & Pearl Necklace -->
   <path d="M 464 646 L 464 720 C 492 738, 532 738, 560 720 L 560 646 Z"
-        fill="#fdfbf7" stroke="#1a1618" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Pearl Necklace -->
-  <g fill="#ffffff" stroke="#1a1618" stroke-width="7">
-    <circle cx="412" cy="708" r="15"/>
-    <circle cx="444" cy="734" r="16"/>
-    <circle cx="478" cy="750" r="16"/>
-    <circle cx="512" cy="756" r="17"/>
-    <circle cx="546" cy="750" r="16"/>
-    <circle cx="580" cy="734" r="16"/>
+        fill="#f5f0e6" stroke="#1a1618" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f7f4ee" stroke="#1a1618" stroke-width="7">
+    <circle cx="412" cy="708" r="15"/><circle cx="444" cy="734" r="16"/>
+    <circle cx="478" cy="750" r="16"/><circle cx="512" cy="756" r="17"/>
+    <circle cx="546" cy="750" r="16"/><circle cx="580" cy="734" r="16"/>
     <circle cx="612" cy="708" r="15"/>
   </g>
 
-  <!-- Wife Organic Cream Head + Cel-Shading -->
+  <!-- Wife Head -->
   <path d="M 512 240 C 646 238, 742 332, 740 462 C 738 594, 642 688, 512 688 C 382 688, 286 594, 284 462 C 282 332, 378 242, 512 240 Z"
-        fill="#fdfbf7"/>
+        fill="#f5f0e6"/>
   <g clip-path="url(#wifeHeadClip)">
     <path d="M 690 278 C 722 440, 672 604, 518 656 C 414 688, 326 648, 280 598 L 320 720 L 760 720 L 760 270 Z"
           fill="#1a1618" opacity="0.12"/>
-    <!-- Parted Curly Bangs -->
     <path d="M 276 418 C 318 398, 444 344, 512 268 C 460 228, 344 238, 276 340 Z"
-          fill="#c8cdd6" stroke="#1a1618" stroke-width="13" stroke-linejoin="round"/>
+          fill="#bcc1cb" stroke="#1a1618" stroke-width="13" stroke-linejoin="round"/>
     <path d="M 748 418 C 706 398, 580 344, 512 268 C 564 228, 680 238, 748 340 Z"
-          fill="#c8cdd6" stroke="#1a1618" stroke-width="13" stroke-linejoin="round"/>
+          fill="#bcc1cb" stroke="#1a1618" stroke-width="13" stroke-linejoin="round"/>
   </g>
   <path d="M 512 240 C 646 238, 742 332, 740 462 C 738 594, 642 688, 512 688 C 382 688, 286 594, 284 462 C 282 332, 378 242, 512 240 Z"
         fill="none" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Diffused Rosy Cheeks -->
   <ellipse cx="384" cy="516" rx="52" ry="34" fill="url(#wifeCheek)"/>
   <ellipse cx="640" cy="516" rx="52" ry="34" fill="url(#wifeCheek)"/>
-
-  <!-- Warm Happy Curved Eyes & Gentle Eyelashes -->
   <path d="M 382 470 C 402 430, 452 430, 470 470" fill="none" stroke="#1a1618" stroke-width="15" stroke-linecap="round"/>
   <path d="M 554 470 C 572 430, 622 430, 642 470" fill="none" stroke="#1a1618" stroke-width="15" stroke-linecap="round"/>
-
-  <!-- Warm Loving Smile -->
   <path d="M 448 548 C 482 596, 542 596, 576 548" fill="none" stroke="#1a1618" stroke-width="15" stroke-linecap="round"/>
 </svg>

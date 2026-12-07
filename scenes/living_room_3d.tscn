@@ -2,25 +2,25 @@
 
 [ext_resource type="Script" path="res://scripts/living_room_3d.gd" id="1_living_room"]
 
-[sub_resource type="Environment" id="Environment_warm_room"]
+[sub_resource type="Environment" id="Environment_night_cozy"]
 background_mode = 1
-background_color = Color(0.04, 0.07, 0.14, 1)
+background_color = Color(0.035, 0.045, 0.09, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.76, 0.82, 0.94, 1)
-ambient_light_energy = 0.34
+ambient_light_color = Color(0.117647, 0.133333, 0.219608, 1)
+ambient_light_energy = 0.15
 tonemap_mode = 3
-tonemap_exposure = 1.02
+tonemap_exposure = 0.98
 glow_enabled = true
 glow_intensity = 0.4
 glow_bloom = 0.15
 glow_blend_mode = 1
-glow_hdr_threshold = 0.9
+glow_hdr_threshold = 0.88
 
 [node name="LivingRoom3D" type="Node3D"]
 script = ExtResource("1_living_room")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_warm_room")
+environment = SubResource("Environment_night_cozy")
 
 [node name="RoomGeometry" type="Node3D" parent="."]
 
@@ -31,41 +31,59 @@ environment = SubResource("Environment_warm_room")
 [node name="OutsideWindow" type="Node3D" parent="."]
 
 [node name="SnowParticles" type="GPUParticles3D" parent="OutsideWindow"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 3.05, -3.55)
-amount = 220
-lifetime = 6.5
-preprocess = 5.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 3.05, -3.45)
+amount = 180
+lifetime = 5.5
+preprocess = 4.5
 visibility_aabb = AABB(-3.5, -3.5, -2, 7, 4.5, 4)
 
 [node name="PendantLamp" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10, 3.20, -0.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 3.20, -0.85)
 
-[node name="WarmOmniLight" type="OmniLight3D" parent="PendantLamp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
-light_color = Color(1, 0.701961, 0.419608, 1)
-light_energy = 2.0
+[node name="WarmLampSpot" type="SpotLight3D" parent="PendantLamp"]
+transform = Transform3D(0.994522, -0.104528, 0, 0, 0, 1, -0.104528, -0.994522, 0, 0, -0.74, 0)
+light_color = Color(1, 0.619608, 0.266667, 1)
+light_energy = 4.5
 shadow_enabled = true
-shadow_bias = 0.035
-shadow_blur = 2.8
-omni_range = 9.5
-omni_attenuation = 1.1
+shadow_bias = 0.03
+shadow_blur = 2.0
+spot_range = 7.2
+spot_attenuation = 1.25
+spot_angle = 55.0
+spot_angle_attenuation = 1.5
+
+[node name="LampInnerGlow" type="OmniLight3D" parent="PendantLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70, 0)
+light_color = Color(1, 0.65, 0.30, 1)
+light_energy = 0.42
+shadow_enabled = false
+omni_range = 4.2
+omni_attenuation = 1.6
+
+[node name="TableWarmBounce" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.92, 0.15)
+light_color = Color(0.88, 0.60, 0.36, 1)
+light_energy = 0.28
+shadow_enabled = false
+omni_range = 4.8
+omni_attenuation = 1.5
 
 [node name="CoolWindowSpot" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0.25, 2.05, -2.65)
-light_color = Color(0.435294, 0.635294, 1, 1)
-light_energy = 1.45
+light_color = Color(0.28, 0.42, 0.68, 1)
+light_energy = 0.72
 shadow_enabled = false
-spot_range = 7.5
-spot_attenuation = 1.25
-spot_angle = 58.0
-spot_angle_attenuation = 1.5
+spot_range = 6.5
+spot_attenuation = 1.4
+spot_angle = 52.0
+spot_angle_attenuation = 1.6
 
-[node name="WarmRimLight" type="SpotLight3D" parent="."]
-transform = Transform3D(0.906308, -0.178606, -0.383022, 0, 0.906308, -0.422618, 0.422618, 0.383022, 0.821394, -1.55, 2.25, -2.05)
-light_color = Color(1, 0.819608, 0.568627, 1)
+[node name="PortraitAccentSpot" type="SpotLight3D" parent="."]
+transform = Transform3D(0.984808, 0.044943, -0.167731, 0, 0.965926, 0.258819, 0.173648, -0.254887, 0.951251, 1.88, 2.48, -0.82)
+light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 1.35
 shadow_enabled = false
-spot_range = 5.5
-spot_attenuation = 1.2
-spot_angle = 46.0
-spot_angle_attenuation = 1.4
+spot_range = 3.2
+spot_attenuation = 1.4
+spot_angle = 30.0
+spot_angle_attenuation = 2.0

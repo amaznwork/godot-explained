@@ -1,28 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
 
   <defs>
-    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f28585" stop-opacity="0.52"/>
-      <stop offset="62%" stop-color="#f28585" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#f28585" stop-opacity="0"/>
+    <radialGradient id="cheek34Grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e37c7c" stop-opacity="0.46"/>
+      <stop offset="62%" stop-color="#e37c7c" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e37c7c" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <!-- Diffused Rosy Cheeks -->
-  <ellipse cx="352" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
-  <ellipse cx="708" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
+  <!-- 3/4 Rosy Cheeks -->
+  <ellipse cx="486" cy="592" rx="70" ry="46" fill="url(#cheek34Grad)"/>
+  <ellipse cx="786" cy="586" rx="52" ry="40" fill="url(#cheek34Grad)"/>
 
-  <!-- High Arched Surprised Eyebrows -->
-  <path d="M 330 388 C 368 334, 446 332, 478 370 C 484 388, 472 406, 454 402 C 422 382, 374 384, 344 412 C 326 414, 320 400, 330 388 Z"
-        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 730 388 C 692 334, 614 332, 582 370 C 576 388, 588 406, 606 402 C 638 382, 686 384, 716 412 C 734 414, 740 400, 730 388 Z"
-        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 464 398 C 504 348, 576 346, 606 382 C 612 400, 600 416, 584 412 C 552 394, 506 396, 478 422 C 462 424, 454 410, 464 398 Z"
+        fill="#f7f4ee" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 794 400 C 766 352, 712 350, 686 384 C 680 400, 690 416, 704 412 C 730 396, 766 398, 786 420 C 800 422, 804 410, 794 400 Z"
+        fill="#f7f4ee" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Wide Expressive Eyes -->
-  <ellipse cx="418" cy="522" rx="54" ry="66" fill="#1a1618"/>
-  <circle cx="400" cy="494" r="19" fill="#ffffff"/>
-  <circle cx="436" cy="544" r="8" fill="#ffffff" opacity="0.85"/>
+  <ellipse cx="552" cy="534" rx="50" ry="62" fill="#1a1618"/>
+  <circle cx="564" cy="508" r="18" fill="#ffffff"/>
+  <circle cx="538" cy="554" r="7" fill="#ffffff" opacity="0.85"/>
 
-  <ellipse cx="642" cy="522" rx="54" ry="66" fill="#1a1618"/>
-  <circle cx="624" cy="494" r="19" fill="#ffffff"/>
-  <circle cx="660" cy="544" r="8" fill="#ffffff" opacity="0.85"/>
+  <ellipse cx="738" cy="534" rx="42" ry="58" fill="#1a1618"/>
+  <circle cx="748" cy="510" r="15" fill="#ffffff"/>
+  <circle cx="726" cy="552" r="6" fill="#ffffff" opacity="0.85"/>
 </svg>

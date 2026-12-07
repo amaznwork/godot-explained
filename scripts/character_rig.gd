@@ -34,8 +34,8 @@ func _ready() -> void:
 	sprite_3d.shaded = false
 	sprite_3d.transparent = true
 	sprite_3d.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
-	# Subtle warm rim-highlight tint so character catches WorldEnvironment bloom harmoniously
-	sprite_3d.modulate = Color(1.02, 1.00, 0.98, 1.0)
+	# Integrate 2D illustration warmly into the moody nighttime amber spotlight
+	sprite_3d.modulate = Color(0.90, 0.84, 0.76, 1.0)
 
 	_blink_timer = randf_range(BLINK_MIN_INTERVAL, BLINK_MAX_INTERVAL)
 
@@ -108,8 +108,8 @@ func wave_hand() -> void:
 	for _i in range(2):
 		_arm_tween.tween_property(canvas, "right_elbow_deg", 65.0, 0.22)
 		_arm_tween.tween_property(canvas, "right_elbow_deg", 18.0, 0.22)
-	_arm_tween.tween_property(canvas, "right_shoulder_deg", 70.0, 0.45)
-	_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 70.0, 0.45)
+	_arm_tween.tween_property(canvas, "right_shoulder_deg", 68.0, 0.45)
+	_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 64.0, 0.45)
 
 
 func hold_phone(activo: bool = true) -> void:
@@ -120,13 +120,13 @@ func hold_phone(activo: bool = true) -> void:
 	_arm_tween = create_tween()
 	_arm_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	if activo:
-		_arm_tween.tween_property(canvas, "right_shoulder_deg", 82.0, 0.45)
-		_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 82.0, 0.45)
-		_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 4.5, 0.45)
+		_arm_tween.tween_property(canvas, "right_shoulder_deg", 80.0, 0.45)
+		_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 78.0, 0.45)
+		_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 8.0, 0.45)
 	else:
-		_arm_tween.tween_property(canvas, "right_shoulder_deg", 70.0, 0.45)
-		_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 70.0, 0.45)
-		_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 2.0, 0.45)
+		_arm_tween.tween_property(canvas, "right_shoulder_deg", 68.0, 0.45)
+		_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 64.0, 0.45)
+		_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 5.5, 0.45)
 
 
 func set_seated(is_seated: bool) -> void:
@@ -141,12 +141,12 @@ func gentle_table_gesture() -> void:
 	_kill_arm_tween()
 	_arm_tween = create_tween()
 	_arm_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_arm_tween.tween_property(canvas, "right_shoulder_deg", 82.0, 0.85)
-	_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 78.0, 0.85)
-	_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 4.0, 0.85)
-	_arm_tween.tween_property(canvas, "right_shoulder_deg", 68.0, 1.05)
-	_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 66.0, 1.05)
-	_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 1.5, 1.05)
+	_arm_tween.tween_property(canvas, "right_shoulder_deg", 78.0, 0.85)
+	_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 74.0, 0.85)
+	_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 7.5, 0.85)
+	_arm_tween.tween_property(canvas, "right_shoulder_deg", 66.0, 1.05)
+	_arm_tween.parallel().tween_property(canvas, "right_elbow_deg", 62.0, 1.05)
+	_arm_tween.parallel().tween_property(canvas, "head_tilt_deg", 5.0, 1.05)
 
 
 func _kill_arm_tween() -> void:

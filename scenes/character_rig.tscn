@@ -66,20 +66,20 @@ begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="BodySprite" type="Sprite2D" parent="SubViewport/CharacterCanvas"]
-position = Vector2(490, 665)
-scale = Vector2(0.215, 0.215)
+position = Vector2(446, 748)
+scale = Vector2(0.186, 0.186)
 
 [node name="HeadPivot" type="Node2D" parent="SubViewport/CharacterCanvas"]
-position = Vector2(490, 342)
+position = Vector2(460, 444)
 
 [node name="HeadSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas/HeadPivot"]
-scale = Vector2(0.178, 0.178)
+scale = Vector2(0.206, 0.206)
 
 [node name="EyesSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas/HeadPivot"]
-scale = Vector2(0.178, 0.178)
+scale = Vector2(0.206, 0.206)
 
 [node name="MouthSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas/HeadPivot"]
-scale = Vector2(0.178, 0.178)
+scale = Vector2(0.206, 0.206)
 
 [node name="RightArmLine" type="Line2D" parent="SubViewport/CharacterCanvas"]
 antialiased = true
@@ -91,7 +91,7 @@ end_cap_mode = 2
 scale = Vector2(0.032, 0.032)
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.768, 0)
 pixel_size = 0.00120
 billboard = 2
 shaded = false

@@ -30,7 +30,7 @@ var _mid_gesture_triggered: bool = false
 var _happy_cue_triggered: bool = false
 
 # Table resting transform vs Close-up in-hand transform for PhoneProp
-const PHONE_TABLE_POS := Vector3(-0.04, 0.778, -0.78)
+const PHONE_TABLE_POS := Vector3(-0.04, 0.766, -0.78)
 const PHONE_TABLE_ROT := Vector3(0.0, -24.0, 0.0)
 const PHONE_CLOSEUP_POS := Vector3(-0.32, 1.24, 0.56)
 const PHONE_CLOSEUP_ROT := Vector3(0.0, 0.0, 0.0)
@@ -127,8 +127,18 @@ func _update_timeline(t: float) -> void:
 	_update_subtitles(t)
 
 
+func _set_dof_far(distance: float, transition: float, amount: float) -> void:
+	if camera != null and camera.attributes is CameraAttributesPractical:
+		var attrs: CameraAttributesPractical = camera.attributes as CameraAttributesPractical
+		attrs.dof_blur_far_enabled = true
+		attrs.dof_blur_far_distance = distance
+		attrs.dof_blur_far_transition = transition
+		attrs.dof_blur_amount = amount
+
+
 # ------------------------------------------------------------------------------
-# Shot 1 (0.0s - 3.5s): Medium shot of the elderly man looking at "Calling MY WIFE"
+# Shot 1 (0.0s - 3.5s): Slightly elevated medium shot (FOV 42) of the 3/4 elderly man
+#                       looking at "Calling MY WIFE" under the warm amber lamp spotlight
 # ------------------------------------------------------------------------------
 
 func _enter_shot_1() -> void:
@@ -144,16 +154,17 @@ func _enter_shot_1() -> void:
 	phone_prop.position = PHONE_TABLE_POS
 	phone_prop.rotation_degrees = PHONE_TABLE_ROT
 
-	camera.fov = 45.0
+	camera.fov = 42.0
+	_set_dof_far(3.4, 2.4, 0.08)
 
 
 func _animate_shot_1(u: float) -> void:
 	var eased: float = _smoothstep(u)
-	var cam_pos := Vector3(-0.34, 1.24, 1.98).lerp(Vector3(-0.30, 1.18, 1.66), eased)
-	var look_target := Vector3(-0.44, 0.94, -0.82).lerp(Vector3(-0.36, 0.92, -0.82), eased)
+	# Slightly elevated cinematic angle (FOV 42) looking warmly down toward the table & 3/4 elderly man
+	var cam_pos := Vector3(-0.42, 1.54, 2.34).lerp(Vector3(-0.34, 1.44, 2.02), eased)
+	var look_target := Vector3(-0.44, 0.88, -0.82).lerp(Vector3(-0.34, 0.84, -0.82), eased)
 	camera.look_at_from_position(cam_pos, look_target, Vector3.UP)
 
-	# Trigger gentle seated hand gesture & tender smile midway through Shot 1
 	if not _mid_gesture_triggered and u > 0.25:
 		_mid_gesture_triggered = true
 		character_rig.gentle_table_gesture()
@@ -163,8 +174,8 @@ func _animate_shot_1(u: float) -> void:
 
 
 # ------------------------------------------------------------------------------
-# Shot 2 (3.5s - 7.0s): Smooth pan right across snowy window, table, yellow sweater
-#                       and zoom into the wife's framed portrait on the shelf
+# Shot 2 (3.5s - 7.0s): Smooth elevated pan right across snowy window, walnut table,
+#                       yellow sweater, and zoom into the wife's framed portrait
 # ------------------------------------------------------------------------------
 
 func _enter_shot_2() -> void:
@@ -174,45 +185,43 @@ func _enter_shot_2() -> void:
 	phone_prop.set_mode("calling")
 	phone_prop.position = PHONE_TABLE_POS
 	phone_prop.rotation_degrees = PHONE_TABLE_ROT
+	_set_dof_far(3.2, 2.0, 0.08)
 
 
 func _animate_shot_2(u: float) -> void:
 	var portrait_pos: Vector3 = living_room.portrait_world_position
 	if u < 0.52:
-		# Phase 2A: Pan across the snowy window, table, and yellow sweater on right chair
 		var p: float = _smoothstep(u / 0.52)
-		var cam_pos := Vector3(-0.28, 1.28, 1.64).lerp(Vector3(0.95, 1.46, 0.85), p)
-		var look_target := Vector3(0.25, 1.20, -1.35).lerp(Vector3(1.18, 1.24, -1.10), p)
-		camera.fov = lerpf(45.0, 42.0, p)
+		var cam_pos := Vector3(-0.26, 1.46, 1.78).lerp(Vector3(0.95, 1.54, 0.88), p)
+		var look_target := Vector3(0.25, 1.15, -1.35).lerp(Vector3(1.18, 1.22, -1.10), p)
+		camera.fov = lerpf(42.0, 40.0, p)
 		camera.look_at_from_position(cam_pos, look_target, Vector3.UP)
 	else:
-		# Phase 2B: Smooth glide & zoom directly into the framed portrait of the wife
 		var p: float = _smoothstep((u - 0.52) / 0.48)
-		var start_pos := Vector3(0.95, 1.46, 0.85)
+		var start_pos := Vector3(0.95, 1.54, 0.88)
 		var end_pos := portrait_pos + Vector3(-0.22, 0.02, 1.15)
 		var cam_pos := start_pos.lerp(end_pos, p)
-		var look_target := Vector3(1.18, 1.24, -1.10).lerp(portrait_pos, p)
-		camera.fov = lerpf(42.0, 34.0, p)
+		var look_target := Vector3(1.18, 1.22, -1.10).lerp(portrait_pos, p)
+		camera.fov = lerpf(40.0, 34.0, p)
 		camera.look_at_from_position(cam_pos, look_target, Vector3.UP)
 
 
 # ------------------------------------------------------------------------------
-# Shot 3 (7.0s - 12.0s): Close-up of the phone held in hand ("VOICEMAIL GREETING")
-#                        with animated yellow audio bars vibrating to simulated voice
+# Shot 3 (7.0s - 12.0s): Close-up of the phone held by the organic black hand
+#                        showing "VOICEMAIL GREETING" with shallow background DOF
 # ------------------------------------------------------------------------------
 
 func _enter_shot_3() -> void:
 	_active_shot = 3
-	# Keep elderly man out of direct foreground occlusion during tight close-up
 	character_rig.visible = false
 	phone_prop.set_in_hand(true)
 	phone_prop.set_mode("voicemail")
 	phone_prop.position = PHONE_CLOSEUP_POS
 	phone_prop.rotation_degrees = PHONE_CLOSEUP_ROT
+	_set_dof_far(0.95, 1.6, 0.12)
 
 
 func _animate_shot_3(u: float, local_t: float) -> void:
-	# Subtle handheld breathing motion on phone & camera
 	var sway_x: float = sin(local_t * 1.4) * 0.0045
 	var sway_y: float = cos(local_t * 1.1) * 0.0035
 	phone_prop.position = PHONE_CLOSEUP_POS + Vector3(sway_x, sway_y, 0.0)

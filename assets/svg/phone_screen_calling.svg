@@ -1,41 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
   <defs>
     <radialGradient id="phoneGlow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#3c3220" stop-opacity="0.72"/>
-      <stop offset="60%" stop-color="#191e2b" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#11141d" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#332a1d" stop-opacity="0.78"/>
+      <stop offset="60%" stop-color="#151924" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0d1018" stop-opacity="1"/>
     </radialGradient>
     <linearGradient id="redBtnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f24949"/>
-      <stop offset="100%" stop-color="#c92424"/>
+      <stop offset="0%" stop-color="#e34444"/>
+      <stop offset="100%" stop-color="#b52222"/>
     </linearGradient>
   </defs>
-
   <rect width="1080" height="1920" fill="url(#phoneGlow)"/>
-
-  <!-- Status Bar -->
-  <text x="68" y="88" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="48" fill="#eef1f7">6:00</text>
-  <!-- Signal & Battery -->
-  <g fill="#eef1f7">
+  <text x="68" y="88" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="48" fill="#e5e9f0">6:00</text>
+  <g fill="#e5e9f0">
     <rect x="812" y="72" width="12" height="18" rx="3"/>
     <rect x="832" y="62" width="12" height="28" rx="3"/>
     <rect x="852" y="52" width="12" height="38" rx="3"/>
     <rect x="872" y="42" width="12" height="48" rx="3"/>
-    <rect x="912" y="48" width="84" height="40" rx="8" fill="none" stroke="#eef1f7" stroke-width="5"/>
-    <rect x="920" y="56" width="58" height="24" rx="4" fill="#6ee07e"/>
+    <rect x="912" y="48" width="84" height="40" rx="8" fill="none" stroke="#e5e9f0" stroke-width="5"/>
+    <rect x="920" y="56" width="58" height="24" rx="4" fill="#63cf72"/>
     <rect x="1000" y="60" width="8" height="16" rx="2"/>
   </g>
-
-  <!-- Subtle Concentric Golden Audio Halo Rings -->
-  <circle cx="540" cy="790" r="286" fill="none" stroke="#f7cb3b" stroke-width="7" opacity="0.55"/>
-  <circle cx="540" cy="790" r="342" fill="none" stroke="#f7cb3b" stroke-width="5" opacity="0.30"/>
-  <circle cx="540" cy="790" r="398" fill="none" stroke="#f7cb3b" stroke-width="4" opacity="0.14"/>
-
-  <!-- Avatar Ring Frame (Wife portrait composited cleanly inside) -->
-  <circle cx="540" cy="790" r="244" fill="#f5e6cc" stroke="#f7cb3b" stroke-width="14"/>
-
-  <!-- Red Hang-Up Button with Cel Highlight -->
-  <circle cx="540" cy="1648" r="126" fill="#0d0f15" opacity="0.55"/>
+  <circle cx="540" cy="790" r="286" fill="none" stroke="#f0c13c" stroke-width="7" opacity="0.55"/>
+  <circle cx="540" cy="790" r="342" fill="none" stroke="#f0c13c" stroke-width="5" opacity="0.28"/>
+  <circle cx="540" cy="790" r="398" fill="none" stroke="#f0c13c" stroke-width="4" opacity="0.12"/>
+  <circle cx="540" cy="790" r="244" fill="#e8dac2" stroke="#f0c13c" stroke-width="14"/>
+  <circle cx="540" cy="1648" r="126" fill="#090b10" opacity="0.55"/>
   <circle cx="540" cy="1636" r="126" fill="url(#redBtnGrad)" stroke="#1a1618" stroke-width="8"/>
   <path d="M 454 1624 C 498 1582, 582 1582, 626 1624 C 638 1636, 636 1656, 620 1662 L 592 1670 C 580 1672, 570 1664, 568 1652 L 564 1634 C 548 1628, 532 1628, 516 1634 L 512 1652 C 510 1664, 500 1672, 488 1670 L 460 1662 C 444 1656, 442 1636, 454 1624 Z"
         fill="#ffffff"/>

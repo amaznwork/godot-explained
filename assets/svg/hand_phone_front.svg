@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Organic dark-ink thumb wrapping softly onto the lower-left bezel of the phone -->
+  <path d="M 188 614
+           C 172 544, 214 476, 272 478
+           C 324 480, 344 532, 314 590
+           C 294 630, 256 668, 224 700
+           C 202 680, 192 648, 188 614 Z"
+        fill="#1a1618"/>
+  <!-- Subtle warm rim edge along thumb curve so it reads crisply against dark phone bezel -->
+  <path d="M 232 498 C 276 488, 316 516, 304 568"
+        fill="none" stroke="#423a3f" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Subtle dark fingertips peeking organically over the right phone edge (unified silhouette) -->
+  <path d="M 790 420
+           C 844 414, 864 456, 846 490
+           C 868 518, 862 568, 834 592
+           C 852 622, 838 672, 788 676
+           L 786 420 Z"
+        fill="#1a1618"/>
+  <path d="M 792 492 C 814 494, 830 492, 842 488" fill="none" stroke="#362f34" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 792 590 C 812 592, 824 590, 834 586" fill="none" stroke="#362f34" stroke-width="7" stroke-linecap="round"/>
+</svg>
