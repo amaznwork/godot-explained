@@ -291,6 +291,23 @@ SVGS["eyes_happy.svg"] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
 </svg>
 '''
 
+# 4b. EYES CLOSED (natural relaxed downward-curved blink eyelids)
+SVGS["eyes_closed.svg"] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+{CHEEK_DEFS}
+  <!-- Relaxed Slightly Lowered White Eyebrows -->
+  <path d="M 332 436 C 368 400, 444 398, 476 422 C 484 438, 474 456, 456 454 C 422 440, 372 442, 344 462 C 326 464, 322 448, 332 436 Z"
+        fill="#ffffff" stroke="{INK}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 728 436 C 692 400, 616 398, 584 422 C 576 438, 586 456, 604 454 C 638 440, 688 442, 716 462 C 734 464, 738 448, 728 436 Z"
+        fill="#ffffff" stroke="{INK}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Closed Blink Eyelids -->
+  <path d="M 364 524 C 394 544, 442 544, 472 524"
+        fill="none" stroke="{INK}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 588 524 C 618 544, 666 544, 696 524"
+        fill="none" stroke="{INK}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+'''
+
 # 5. EYES SURPRISED (large wide eyes, high arched eyebrows)
 SVGS["eyes_surprised.svg"] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
 {CHEEK_DEFS}
@@ -646,7 +663,7 @@ SVGS["oldman_hand.svg"] = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0
 # Write SVGs and render to crisp 2048x2048 (or 1080x1920 for phone) PNGs
 CHAR_FILES = {
     "oldman_head.svg", "oldman_body.svg", "oldman_hand.svg",
-    "eyes_open.svg", "eyes_happy.svg", "eyes_surprised.svg",
+    "eyes_open.svg", "eyes_happy.svg", "eyes_closed.svg", "eyes_surprised.svg",
     "mouth_smile.svg", "mouth_talk_open.svg", "mouth_sad.svg",
     "wife_portrait.svg",
 }

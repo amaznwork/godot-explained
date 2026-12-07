@@ -9,6 +9,7 @@ const TEX_WOOD_PLANKS := preload("res://assets/textures/wood_planks.png")
 const TEX_WALL_CLOCK := preload("res://assets/textures/wall_clock.png")
 const TEX_WIFE_PORTRAIT := preload("res://assets/characters/wife_portrait.png")
 
+@onready var world_env: WorldEnvironment = $WorldEnvironment
 @onready var snow_particles: GPUParticles3D = $OutsideWindow/SnowParticles
 @onready var room_geometry: Node3D = $RoomGeometry
 @onready var furniture_root: Node3D = $Furniture
@@ -23,6 +24,14 @@ var _chair_wood_mat: StandardMaterial3D
 
 
 func _ready() -> void:
+	if world_env != null and world_env.environment != null:
+		var render_method: String = str(ProjectSettings.get_setting("rendering/renderer/rendering_method", "gl_compatibility"))
+		if render_method == "forward_plus":
+			world_env.environment.ssao_enabled = true
+			world_env.environment.ssao_radius = 0.65
+			world_env.environment.ssao_intensity = 1.8
+			world_env.environment.ssao_power = 1.5
+
 	_warm_wood_mat = _make_triplanar_wood_mat(Color(0.82, 0.78, 0.74), 0.70, 1.2)
 	_chair_wood_mat = _make_triplanar_wood_mat(Color(0.88, 0.84, 0.78), 0.72, 1.4)
 
@@ -31,6 +40,7 @@ func _ready() -> void:
 	_build_furniture_from_kenney_glbs()
 	_build_wall_decor_from_kenney_glbs()
 	_build_pendant_lamp_from_glb()
+	_build_contact_shadows()
 	_setup_snow_particles()
 
 
@@ -403,11 +413,11 @@ func _build_wall_decor_from_kenney_glbs() -> void:
 
 func _build_pendant_lamp_from_glb() -> void:
 	var lamp_mat := StandardMaterial3D.new()
-	lamp_mat.albedo_color = Color(0.96, 0.88, 0.72, 1.0)
-	lamp_mat.roughness = 0.80
+	lamp_mat.albedo_color = Color(0.98, 0.90, 0.74, 1.0)
+	lamp_mat.roughness = 0.78
 	lamp_mat.emission_enabled = true
-	lamp_mat.emission = Color(1.0, 0.78, 0.48, 1.0)
-	lamp_mat.emission_energy_multiplier = 0.55
+	lamp_mat.emission = Color(1.0, 0.76, 0.44, 1.0)
+	lamp_mat.emission_energy_multiplier = 1.65
 
 	_spawn_glb_centered(
 		pendant_lamp_root,
@@ -418,6 +428,63 @@ func _build_pendant_lamp_from_glb() -> void:
 		Vector3.ZERO,
 		lamp_mat
 	)
+
+
+func _build_contact_shadows() -> void:
+	## Soft ambient-occlusion contact shadow quads grounding furniture, props, and room corners
+	## (reinforces WorldEnvironment SSAO with guaranteed soft AO volume in gl_compatibility).
+	var shadow_tex := _create_contact_shadow_texture()
+	var ao_root := Node3D.new()
+	ao_root.name = "ContactShadowsAO"
+	room_geometry.add_child(ao_root)
+
+	# Under dining table, left chair, right chair, bookcase, plant, and radiator
+	_add_contact_shadow(ao_root, "TableAO", Vector3(0.10, 0.012, -0.85), Vector2(1.75, 1.15), 0.42, shadow_tex)
+	_add_contact_shadow(ao_root, "LeftChairAO", Vector3(-0.85, 0.013, -0.85), Vector2(0.76, 0.76), 0.48, shadow_tex)
+	_add_contact_shadow(ao_root, "RightChairAO", Vector3(1.02, 0.013, -0.82), Vector2(0.76, 0.76), 0.46, shadow_tex)
+	_add_contact_shadow(ao_root, "BookcaseAO", Vector3(1.88, 0.011, -2.05), Vector2(0.95, 0.55), 0.44, shadow_tex)
+	_add_contact_shadow(ao_root, "PlantAO", Vector3(2.48, 0.011, -1.95), Vector2(0.55, 0.55), 0.42, shadow_tex)
+	_add_contact_shadow(ao_root, "RadiatorAO", Vector3(-1.78, 0.011, -2.23), Vector2(0.92, 0.36), 0.40, shadow_tex)
+
+	# Tabletop contact shadows under coffee mug & phone stand
+	_add_contact_shadow(ao_root, "MugAO", Vector3(-0.24, 0.772, -0.98), Vector2(0.18, 0.18), 0.46, shadow_tex)
+	_add_contact_shadow(ao_root, "PhoneStandAO", Vector3(-0.04, 0.772, -0.78), Vector2(0.22, 0.20), 0.45, shadow_tex)
+
+	# Subtle baseboard floor-wall crease shadow along the back wall
+	_add_contact_shadow(ao_root, "BackWallCreaseAO", Vector3(0.0, 0.010, -2.24), Vector2(6.2, 0.48), 0.28, shadow_tex)
+
+
+func _add_contact_shadow(parent: Node3D, node_name: String, pos: Vector3, quad_size: Vector2, opacity: float, tex: Texture2D) -> void:
+	var mi := MeshInstance3D.new()
+	mi.name = node_name
+	var qm := QuadMesh.new()
+	qm.size = quad_size
+	mi.mesh = qm
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.05, 0.03, 0.02, opacity)
+	mat.albedo_texture = tex
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+
+
+func _create_contact_shadow_texture() -> ImageTexture:
+	var s := 64
+	var img := Image.create(s, s, false, Image.FORMAT_RGBA8)
+	var half: float = float(s) * 0.5
+	for y in range(s):
+		for x in range(s):
+			var dx: float = (float(x) - half + 0.5) / half
+			var dy: float = (float(y) - half + 0.5) / half
+			var r: float = sqrt(dx * dx + dy * dy)
+			var a: float = pow(clampf(1.0 - r, 0.0, 1.0), 1.85)
+			img.set_pixel(x, y, Color(1.0, 1.0, 1.0, a))
+	return ImageTexture.create_from_image(img)
 
 
 func _setup_snow_particles() -> void:

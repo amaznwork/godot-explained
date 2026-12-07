@@ -9,7 +9,12 @@ ambient_light_source = 2
 ambient_light_color = Color(0.76, 0.82, 0.94, 1)
 ambient_light_energy = 0.34
 tonemap_mode = 3
-tonemap_exposure = 1.04
+tonemap_exposure = 1.02
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.15
+glow_blend_mode = 1
+glow_hdr_threshold = 0.9
 
 [node name="LivingRoom3D" type="Node3D"]
 script = ExtResource("1_living_room")
@@ -38,12 +43,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10, 3.20, -0.85)
 [node name="WarmOmniLight" type="OmniLight3D" parent="PendantLamp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
 light_color = Color(1, 0.701961, 0.419608, 1)
-light_energy = 2.05
+light_energy = 2.0
 shadow_enabled = true
 shadow_bias = 0.035
 shadow_blur = 2.8
 omni_range = 9.5
-omni_attenuation = 1.10
+omni_attenuation = 1.1
 
 [node name="CoolWindowSpot" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0.25, 2.05, -2.65)
@@ -54,3 +59,13 @@ spot_range = 7.5
 spot_attenuation = 1.25
 spot_angle = 58.0
 spot_angle_attenuation = 1.5
+
+[node name="WarmRimLight" type="SpotLight3D" parent="."]
+transform = Transform3D(0.906308, -0.178606, -0.383022, 0, 0.906308, -0.422618, 0.422618, 0.383022, 0.821394, -1.55, 2.25, -2.05)
+light_color = Color(1, 0.819608, 0.568627, 1)
+light_energy = 1.35
+shadow_enabled = false
+spot_range = 5.5
+spot_attenuation = 1.2
+spot_angle = 46.0
+spot_angle_attenuation = 1.4

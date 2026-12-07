@@ -23,6 +23,7 @@ func _ready() -> void:
 func _bind_screen_texture() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(1.14, 1.11, 1.04, 1.0)
 	mat.albedo_texture = screen_viewport.get_texture()
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	mat.cull_mode = BaseMaterial3D.CULL_BACK
