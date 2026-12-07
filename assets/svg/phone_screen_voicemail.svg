@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <!-- Thick Bright Yellow-Gold Case Border + Thick Black Ink Outer Outline (exact sec_06!) -->
+  <rect x="14" y="14" width="1052" height="1892" rx="92" fill="#f2c438" stroke="#1e1718" stroke-width="28"/>
+  <!-- Inner Dark Navy Screen -->
+  <rect x="86" y="88" width="908" height="1744" rx="44" fill="#131c2e" stroke="#1e1718" stroke-width="14"/>
+
+  <!-- Signal & Battery -->
+  <g fill="#dce3ef">
+    <rect x="136" y="164" width="14" height="18" rx="2"/><rect x="158" y="154" width="14" height="28" rx="2"/>
+    <rect x="180" y="144" width="14" height="38" rx="2"/><rect x="202" y="134" width="14" height="48" rx="2"/>
+    <rect x="854" y="138" width="84" height="40" rx="6" fill="none" stroke="#dce3ef" stroke-width="6"/>
+    <rect x="864" y="148" width="54" height="20" rx="2" fill="#dce3ef"/>
+  </g>
+
+  <!-- Huge Stacked Bold White VOICEMAIL GREETING -->
+  <text x="540" y="388" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="136" fill="#ffffff" text-anchor="middle">VOICEMAIL</text>
+  <text x="540" y="544" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="136" fill="#ffffff" text-anchor="middle">GREETING</text>
+
+  <!-- Big Red Circle Button with Crisp White Outer Ring -->
+  <circle cx="540" cy="1536" r="144" fill="none" stroke="#ffffff" stroke-width="18"/>
+  <circle cx="540" cy="1536" r="118" fill="#de3528" stroke="#1e1718" stroke-width="10"/>
+</svg>

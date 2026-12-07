@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbywvd18uf46d"
-path="res://.godot/imported/hand_phone_back.png-8d789a52ee309446ccaa3f395884e350.ctex"
+uid="uid://gkhu6wnjv8cb"
+path="res://.godot/imported/wife_eyes_closed.svg-b26f92b9c1f6a7d54e86cfbd94b0ab7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/hand_phone_back.png"
-dest_files=["res://.godot/imported/hand_phone_back.png-8d789a52ee309446ccaa3f395884e350.ctex"]
+source_file="res://assets/svg/wife_eyes_closed.svg"
+dest_files=["res://.godot/imported/wife_eyes_closed.svg-b26f92b9c1f6a7d54e86cfbd94b0ab7e.ctex"]
 
 [params]
 
@@ -32,3 +32,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

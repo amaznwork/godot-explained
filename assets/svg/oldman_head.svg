@@ -1,72 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <clipPath id="head34Clip">
-      <path d="M 526 168
-               C 720 166, 862 308, 860 506
-               C 858 698, 718 844, 520 842
-               C 324 840, 186 702, 184 508
-               C 182 312, 330 170, 526 168 Z"/>
-    </clipPath>
-    <clipPath id="backHairClip">
-      <path d="M 274 268
-               C 184 268, 114 334, 118 418
-               C 80 462, 82 544, 134 584
-               C 142 642, 206 676, 264 646
-               C 296 550, 298 370, 274 268 Z"/>
+    <clipPath id="omHeadClip">
+      <path d="M 520 144
+               C 728 142, 874 286, 872 496
+               C 870 704, 720 854, 512 852
+               C 304 850, 154 704, 152 496
+               C 150 288, 312 146, 520 144 Z"/>
     </clipPath>
   </defs>
 
-  <!-- Subtle Right/Far Temple Hair Tuft (smaller in 3/4 perspective) -->
-  <path d="M 812 374
-           C 862 366, 898 408, 886 462
-           C 898 494, 882 544, 842 556
-           C 828 500, 824 430, 812 374 Z"
-        fill="#8e949e" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Flush Left Crescent Grey Hair (matching reference) -->
+  <path d="M 206 340
+           C 138 386, 114 476, 134 568
+           C 150 618, 186 646, 224 636
+           C 202 544, 198 430, 206 340 Z"
+        fill="#a8adb5" stroke="#1e1718" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle Far-Right Grey Hair Edge -->
+  <path d="M 838 380
+           C 882 418, 892 494, 868 564
+           C 856 592, 836 604, 822 596 Z"
+        fill="#9a9fa8" stroke="#1e1718" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Main Organic 3/4 Warm-Cream Head -->
-  <path d="M 526 168
-           C 720 166, 862 308, 860 506
-           C 858 698, 718 844, 520 842
-           C 324 840, 186 702, 184 508
-           C 182 312, 330 170, 526 168 Z"
-        fill="#f5f0e6"/>
+  <!-- Oversized Warm Cream Round Head -->
+  <path d="M 520 144
+           C 728 142, 874 286, 872 496
+           C 870 704, 720 854, 512 852
+           C 304 850, 154 704, 152 496
+           C 150 288, 312 146, 520 144 Z"
+        fill="#faf4e6"/>
 
-  <!-- Moody Nighttime Warm-Lit Cel-Shading (shadow on back-left & lower chin) -->
-  <g clip-path="url(#head34Clip)">
-    <path d="M 278 188
-             C 246 410, 314 696, 560 784
-             C 688 828, 790 796, 864 736
-             L 864 890 L 140 890 L 140 160 Z"
-          fill="#1a1618" opacity="0.13"/>
-    <!-- Warm Lamp Rim Highlight on Upper-Right Forehead -->
-    <path d="M 564 206 C 674 216, 766 286, 810 388"
-          fill="none" stroke="#fff7e6" stroke-width="28" stroke-linecap="round" opacity="0.72"/>
+  <!-- Subtle Inner Shading + Warm Top-Right Lamp Rim -->
+  <g clip-path="url(#omHeadClip)">
+    <path d="M 218 190
+             C 188 430, 260 720, 540 806
+             C 686 848, 796 812, 876 742
+             L 880 900 L 120 900 L 120 160 Z"
+          fill="#1e1718" opacity="0.09"/>
+    <path d="M 554 186 C 680 198, 782 276, 824 388"
+          fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" opacity="0.65"/>
   </g>
 
-  <!-- Head Ink Outline -->
-  <path d="M 526 168
-           C 720 166, 862 308, 860 506
-           C 858 698, 718 844, 520 842
-           C 324 840, 186 702, 184 508
-           C 182 312, 330 170, 526 168 Z"
-        fill="none" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Fuller Back-Left Grey Side Hair Overlapping Head Contour (3/4 depth) -->
-  <path d="M 274 268
-           C 184 268, 114 334, 118 418
-           C 80 462, 82 544, 134 584
-           C 142 642, 206 676, 264 646
-           C 296 550, 298 370, 274 268 Z"
-        fill="#969ca6" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <g clip-path="url(#backHairClip)">
-    <path d="M 90 500 C 142 586, 212 618, 286 606 L 286 690 L 70 690 Z" fill="#1a1618" opacity="0.16"/>
-    <path d="M 146 346 C 184 316, 230 318, 256 344" fill="none" stroke="#cfd4dc" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
-  </g>
-  <path d="M 144 452 C 180 436, 214 448, 232 476" fill="none" stroke="#1a1618" stroke-width="10" stroke-linecap="round"/>
-
-  <!-- 3/4 Left Ear tucked cleanly against back-left hair -->
-  <path d="M 262 492 C 202 486, 188 552, 212 598 C 232 634, 278 634, 296 598 C 306 566, 294 508, 262 492 Z"
-        fill="#f5f0e6" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 254 532 C 232 542, 232 574, 252 586"
-        fill="none" stroke="#1a1618" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+  <!-- Thick Hand-Inked Outline -->
+  <path d="M 520 144
+           C 728 142, 874 286, 872 496
+           C 870 704, 720 854, 512 852
+           C 304 850, 154 704, 152 496
+           C 150 288, 312 146, 520 144 Z"
+        fill="none" stroke="#1e1718" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

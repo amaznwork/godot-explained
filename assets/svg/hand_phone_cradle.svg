@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1024">
+  <!-- Thick curving dark-ink stickman arm sweeping in from far left off-screen and cradling phone bottom -->
+  <path d="M -80 180 C 160 470, 440 650, 772 648"
+        fill="none" stroke="#1e1718" stroke-width="136" stroke-linecap="round"/>
+  <!-- Big Round Solid Black Hand Under Phone Bottom -->
+  <circle cx="808" cy="672" r="162" fill="#1e1718"/>
+</svg>

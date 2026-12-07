@@ -1,14 +1,15 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/director.gd" id="1_director"]
 [ext_resource type="PackedScene" path="res://scenes/living_room_3d.tscn" id="2_living_room"]
 [ext_resource type="PackedScene" path="res://scenes/character_rig.tscn" id="3_character_rig"]
-[ext_resource type="PackedScene" path="res://scenes/phone_prop.tscn" id="4_phone_prop"]
-[ext_resource type="Script" path="res://scripts/subtitle_overlay.gd" id="5_subtitle_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/wife_rig.tscn" id="4_wife_rig"]
+[ext_resource type="PackedScene" path="res://scenes/phone_prop.tscn" id="5_phone_prop"]
+[ext_resource type="Script" path="res://scripts/subtitle_overlay.gd" id="6_subtitle_overlay"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_cinematic"]
 dof_blur_far_enabled = true
-dof_blur_far_distance = 3.2
+dof_blur_far_distance = 3.4
 dof_blur_far_transition = 2.2
 dof_blur_amount = 0.08
 
@@ -18,13 +19,17 @@ script = ExtResource("1_director")
 [node name="LivingRoom3D" parent="." instance=ExtResource("2_living_room")]
 
 [node name="CharacterRig" parent="." instance=ExtResource("3_character_rig")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.80, 0.0, -0.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.0, -1.20)
 
-[node name="PhoneProp" parent="." instance=ExtResource("4_phone_prop")]
-transform = Transform3D(0.913545, 0, -0.406737, 0, 1, 0, 0.406737, 0, 0.913545, -0.04, 0.766, -0.78)
+[node name="WifeRig" parent="." instance=ExtResource("4_wife_rig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.0, 0.65)
+visible = false
+
+[node name="PhoneProp" parent="." instance=ExtResource("5_phone_prop")]
+transform = Transform3D(0.927184, 0, -0.374607, 0, 1, 0, 0.374607, 0, 0.927184, -0.34, 0.76, -1.14)
 
 [node name="MainCamera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 1.56, 2.02)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.38, 0.95)
 attributes = SubResource("CameraAttributesPractical_cinematic")
 current = true
 fov = 42.0
@@ -42,7 +47,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("5_subtitle_overlay")
+script = ExtResource("6_subtitle_overlay")
 
 [node name="CenterAnchor" type="Control" parent="SubtitleLayer/SubtitleOverlay"]
 layout_mode = 1
@@ -50,8 +55,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -540.0
-offset_bottom = -340.0
+offset_top = -640.0
+offset_bottom = -440.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2

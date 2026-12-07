@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crp3sljfloemt"
-path="res://.godot/imported/hand_phone_front.png-35d381a3e9469de812712648a6cca595.ctex"
+uid="uid://dlq8royuia7ae"
+path="res://.godot/imported/thermostat_dial.svg-aeb072d953a323cfe012dd259c41d90c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/hand_phone_front.png"
-dest_files=["res://.godot/imported/hand_phone_front.png-35d381a3e9469de812712648a6cca595.ctex"]
+source_file="res://assets/svg/thermostat_dial.svg"
+dest_files=["res://.godot/imported/thermostat_dial.svg-aeb072d953a323cfe012dd259c41d90c.ctex"]
 
 [params]
 
@@ -32,3 +32,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

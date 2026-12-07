@@ -1,24 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
 
-  <defs>
-    <radialGradient id="cheek34Grad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e37c7c" stop-opacity="0.46"/>
-      <stop offset="62%" stop-color="#e37c7c" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#e37c7c" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- 3/4 Rosy Cheeks -->
-  <ellipse cx="486" cy="592" rx="70" ry="46" fill="url(#cheek34Grad)"/>
-  <ellipse cx="786" cy="586" rx="52" ry="40" fill="url(#cheek34Grad)"/>
+  <!-- Two Gentle Forehead Wrinkles -->
+  <path d="M 488 262 C 538 252, 596 254, 636 266" fill="none" stroke="#a69c8e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 454 294 C 524 282, 614 284, 668 298" fill="none" stroke="#a69c8e" stroke-width="8" stroke-linecap="round"/>
 
-  <path d="M 466 448 C 504 412, 574 412, 604 436 C 610 452, 600 468, 584 466 C 552 452, 506 454, 478 472 C 462 474, 456 460, 466 448 Z"
-        fill="#f7f4ee" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 792 448 C 764 414, 712 412, 686 436 C 680 452, 690 468, 704 466 C 730 452, 766 454, 786 470 C 800 472, 802 458, 792 448 Z"
-        fill="#f7f4ee" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left Bushy Hatched White Eyebrow -->
+  <path d="M 382 378 C 406 328, 496 322, 528 364 C 538 386, 522 408, 494 406 C 454 402, 414 406, 392 406 C 374 404, 372 390, 382 378 Z"
+        fill="#f2ece0" stroke="#1e1718" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#b8aea0" stroke-width="6" stroke-linecap="round">
+    <line x1="418" y1="354" x2="412" y2="394"/><line x1="444" y1="348" x2="438" y2="394"/>
+    <line x1="470" y1="348" x2="466" y2="394"/><line x1="496" y1="354" x2="492" y2="394"/>
+  </g>
 
-  <!-- 3/4 Closed Blink Eyelids -->
-  <path d="M 504 534 C 532 554, 574 554, 600 534"
-        fill="none" stroke="#1a1618" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 698 534 C 722 552, 756 552, 774 534"
-        fill="none" stroke="#1a1618" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right Bushy Hatched White Eyebrow -->
+  <path d="M 738 384 C 714 334, 632 328, 602 366 C 594 388, 608 408, 634 408 C 670 404, 706 408, 728 408 C 744 406, 746 394, 738 384 Z"
+        fill="#f2ece0" stroke="#1e1718" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#b8aea0" stroke-width="6" stroke-linecap="round">
+    <line x1="636" y1="356" x2="638" y2="396"/><line x1="662" y1="350" x2="664" y2="396"/>
+    <line x1="688" y1="352" x2="690" y2="396"/><line x1="712" y1="360" x2="714" y2="396"/>
+  </g>
+
+
+  <!-- Subtle Crow's-Feet Wrinkles on Outer Eye Corners -->
+  <path d="M 366 516 L 398 528 M 366 550 L 398 544" fill="none" stroke="#9e9588" stroke-width="8" stroke-linecap="round"/>
+  <path d="M 754 522 L 724 532 M 754 554 L 724 548" fill="none" stroke="#9e9588" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Relaxed Mid-Blink Horizontal Lines (exact reference sec_03 blink) -->
+  <path d="M 424 536 C 452 544, 486 544, 512 536" fill="none" stroke="#1e1718" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 620 540 C 646 548, 678 548, 702 540" fill="none" stroke="#1e1718" stroke-width="18" stroke-linecap="round"/>
 </svg>

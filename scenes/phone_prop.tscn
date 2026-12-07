@@ -1,14 +1,13 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/phone_prop.gd" id="1_phone_prop"]
 [ext_resource type="Script" path="res://scripts/phone_screen_2d.gd" id="2_phone_screen"]
-[ext_resource type="Texture2D" path="res://assets/characters/hand_phone_back.png" id="3_hand_back"]
-[ext_resource type="Texture2D" path="res://assets/characters/hand_phone_front.png" id="4_hand_front"]
+[ext_resource type="Texture2D" path="res://assets/characters/hand_phone_cradle.png" id="3_hand_cradle"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
-albedo_color = Color(0.10, 0.11, 0.14, 1)
+albedo_color = Color(0.11, 0.12, 0.15, 1)
 roughness = 0.42
-metallic = 0.18
+metallic = 0.15
 
 [sub_resource type="BoxMesh" id="BoxMesh_phone_body"]
 material = SubResource("StandardMaterial3D_body")
@@ -23,38 +22,29 @@ material = SubResource("StandardMaterial3D_bezel")
 size = Vector3(0.022, 0.003, 0.002)
 
 [sub_resource type="QuadMesh" id="QuadMesh_screen"]
-size = Vector2(0.080, 0.152)
+size = Vector2(0.082, 0.156)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_stand"]
-albedo_color = Color(0.42, 0.28, 0.18, 1)
+albedo_color = Color(0.68, 0.56, 0.40, 1)
 roughness = 0.85
 
 [sub_resource type="BoxMesh" id="BoxMesh_stand_base"]
 material = SubResource("StandardMaterial3D_wood_stand")
-size = Vector3(0.098, 0.014, 0.085)
+size = Vector3(0.112, 0.015, 0.095)
 
 [sub_resource type="BoxMesh" id="BoxMesh_stand_lip"]
 material = SubResource("StandardMaterial3D_wood_stand")
-size = Vector3(0.098, 0.018, 0.014)
+size = Vector3(0.112, 0.020, 0.014)
 
 [sub_resource type="BoxMesh" id="BoxMesh_stand_back"]
 material = SubResource("StandardMaterial3D_wood_stand")
-size = Vector3(0.082, 0.105, 0.012)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ink_arm"]
-shading_mode = 0
-albedo_color = Color(0.101961, 0.0862745, 0.0941176, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ink_forearm"]
-material = SubResource("StandardMaterial3D_ink_arm")
-radius = 0.0145
-height = 0.22
+size = Vector3(0.084, 0.085, 0.012)
 
 [node name="PhoneProp" type="Node3D"]
 script = ExtResource("1_phone_prop")
 
 [node name="ScreenViewport" type="SubViewport" parent="."]
-transparent_bg = false
+transparent_bg = true
 msaa_2d = 2
 size = Vector2i(540, 960)
 render_target_update_mode = 4
@@ -85,34 +75,23 @@ mesh = SubResource("QuadMesh_screen")
 [node name="HandHolder" type="Node3D" parent="PhonePivot"]
 visible = false
 
-[node name="BlackHandBack" type="Sprite3D" parent="PhonePivot/HandHolder"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, -0.024, -0.009)
-pixel_size = 0.000084
+[node name="BlackArmCradle" type="Sprite3D" parent="PhonePivot/HandHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.068, -0.006)
+pixel_size = 0.000105
 shaded = false
 transparent = true
-texture = ExtResource("3_hand_back")
-
-[node name="BlackForearm" type="MeshInstance3D" parent="PhonePivot/HandHolder"]
-transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, 0.008, -0.178, -0.011)
-mesh = SubResource("CapsuleMesh_ink_forearm")
-
-[node name="BlackHandFront" type="Sprite3D" parent="PhonePivot/HandHolder"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, -0.024, 0.0072)
-pixel_size = 0.000084
-shaded = false
-transparent = true
-texture = ExtResource("4_hand_front")
+texture = ExtResource("3_hand_cradle")
 
 [node name="TableStand" type="Node3D" parent="."]
 
 [node name="StandBase" type="MeshInstance3D" parent="TableStand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007, -0.012)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, -0.012)
 mesh = SubResource("BoxMesh_stand_base")
 
 [node name="StandLip" type="MeshInstance3D" parent="TableStand"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0.024)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0.028)
 mesh = SubResource("BoxMesh_stand_lip")
 
 [node name="StandBack" type="MeshInstance3D" parent="TableStand"]
-transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0.056, -0.024)
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0.048, -0.022)
 mesh = SubResource("BoxMesh_stand_back")

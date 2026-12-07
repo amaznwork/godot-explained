@@ -1,93 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <radialGradient id="portraitBg" cx="50%" cy="42%" r="62%">
-      <stop offset="0%" stop-color="#f5ebda"/>
-      <stop offset="65%" stop-color="#e3d2b6"/>
-      <stop offset="100%" stop-color="#cfb896"/>
+    <radialGradient id="portBlueBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#dfeef5"/>
+      <stop offset="100%" stop-color="#b5d0de"/>
     </radialGradient>
-    <radialGradient id="wifeCheek" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#e37c7c" stop-opacity="0.48"/>
-      <stop offset="100%" stop-color="#e37c7c" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="wifeHeadClip">
-      <path d="M 512 240 C 646 238, 742 332, 740 462 C 738 594, 642 688, 512 688 C 382 688, 286 594, 284 462 C 282 332, 378 242, 512 240 Z"/>
-    </clipPath>
-    <clipPath id="cardiganClip">
-      <path d="M 160 1024 C 174 824, 232 714, 364 686 L 660 686 C 792 714, 850 824, 864 1024 Z"/>
-    </clipPath>
   </defs>
+  <rect width="1024" height="1024" fill="url(#portBlueBg)"/>
 
-  <rect width="1024" height="1024" fill="url(#portraitBg)"/>
+  <!-- Curly Silver-Grey Hair Halo -->
+  <path d="M 512 114
+           C 574 112, 622 138, 646 174
+           C 708 166, 774 210, 788 278
+           C 844 316, 868 394, 836 462
+           C 866 516, 846 604, 788 632
+           L 236 632
+           C 178 604, 158 516, 188 462
+           C 156 394, 180 316, 236 278
+           C 250 210, 316 166, 378 174
+           C 402 138, 450 116, 512 114 Z"
+        fill="#bcc2cc" stroke="#1e1718" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Soft Botanical Corner Accents -->
-  <g opacity="0.45">
-    <circle cx="152" cy="176" r="24" fill="#c99c38"/>
-    <circle cx="184" cy="196" r="22" fill="#c99c38"/>
-    <circle cx="150" cy="218" r="22" fill="#c99c38"/>
-    <circle cx="124" cy="196" r="22" fill="#c99c38"/>
-    <circle cx="154" cy="196" r="14" fill="#f5ebda"/>
+  <!-- Yellow Cardigan & Purple Blouse Shoulders -->
+  <path d="M 110 1024 C 132 800, 214 686, 368 666 L 656 666 C 810 686, 892 800, 914 1024 Z"
+        fill="#e0b226" stroke="#1e1718" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M 382 666 L 512 968 L 642 666 Z" fill="#8b5c91" stroke="#1e1718" stroke-width="16" stroke-linejoin="round"/>
 
-    <circle cx="870" cy="210" r="20" fill="#bd726e"/>
-    <circle cx="898" cy="228" r="18" fill="#bd726e"/>
-    <circle cx="868" cy="248" r="18" fill="#bd726e"/>
-    <circle cx="844" cy="228" r="18" fill="#bd726e"/>
-    <circle cx="870" cy="228" r="12" fill="#f5ebda"/>
-  </g>
+  <!-- White Round Face -->
+  <circle cx="512" cy="482" r="244" fill="#faf7f2" stroke="#1e1718" stroke-width="20"/>
+  <!-- Happy Arched Eyebrows & Joyful ^ ^ Eyes -->
+  <path d="M 416 404 C 438 380, 474 380, 492 400" fill="none" stroke="#1e1718" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 532 400 C 550 380, 586 380, 608 404" fill="none" stroke="#1e1718" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 408 486 C 428 442, 474 442, 492 486" fill="none" stroke="#1e1718" stroke-width="16" stroke-linecap="round"/>
+  <path d="M 532 486 C 550 442, 596 442, 616 486" fill="none" stroke="#1e1718" stroke-width="16" stroke-linecap="round"/>
+  <!-- Laughing Open Smile -->
+  <path d="M 454 550 C 492 542, 532 542, 570 550 C 566 606, 544 634, 512 634 C 480 634, 458 606, 454 550 Z"
+        fill="#3a161e" stroke="#1e1718" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M 480 622 C 498 600, 526 600, 544 622 Z" fill="#e67382"/>
 
-  <!-- Curly Silver-Grey Hair Volume + Top Bun -->
-  <path d="M 512 108
-           C 574 106, 622 146, 616 206
-           C 696 208, 774 266, 782 346
-           C 824 388, 822 466, 776 508
-           C 784 566, 738 618, 676 604
-           L 348 604
-           C 286 618, 240 566, 248 508
-           C 202 466, 200 388, 242 346
-           C 250 266, 328 208, 408 206
-           C 402 146, 450 110, 512 108 Z"
-        fill="#bcc1cb" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 454 152 C 490 132, 540 134, 570 156" fill="none" stroke="#e4e7ee" stroke-width="14" stroke-linecap="round" opacity="0.75"/>
-
-  <!-- Warm Mustard Cardigan & Muted Purple Blouse -->
-  <path d="M 160 1024 C 174 824, 232 714, 364 686 L 660 686 C 792 714, 850 824, 864 1024 Z" fill="#cfa238"/>
-  <g clip-path="url(#cardiganClip)">
-    <path d="M 382 682 L 512 968 L 642 682 Z" fill="#6f5391" stroke="#1a1618" stroke-width="12" stroke-linejoin="round"/>
-    <path d="M 358 682 L 496 1024" fill="none" stroke="#b58926" stroke-width="26"/>
-    <path d="M 666 682 L 528 1024" fill="none" stroke="#b58926" stroke-width="26"/>
-    <circle cx="446" cy="836" r="15" fill="#5c3b1e" stroke="#1a1618" stroke-width="7"/>
-    <circle cx="478" cy="924" r="15" fill="#5c3b1e" stroke="#1a1618" stroke-width="7"/>
-    <path d="M 754 700 C 786 820, 800 940, 800 1024 L 880 1024 L 880 700 Z" fill="#1a1618" opacity="0.14"/>
-  </g>
-  <path d="M 160 1024 C 174 824, 232 714, 364 686 L 660 686 C 792 714, 850 824, 864 1024"
-        fill="none" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Neck & Pearl Necklace -->
-  <path d="M 464 646 L 464 720 C 492 738, 532 738, 560 720 L 560 646 Z"
-        fill="#f5f0e6" stroke="#1a1618" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#f7f4ee" stroke="#1a1618" stroke-width="7">
-    <circle cx="412" cy="708" r="15"/><circle cx="444" cy="734" r="16"/>
-    <circle cx="478" cy="750" r="16"/><circle cx="512" cy="756" r="17"/>
-    <circle cx="546" cy="750" r="16"/><circle cx="580" cy="734" r="16"/>
-    <circle cx="612" cy="708" r="15"/>
-  </g>
-
-  <!-- Wife Head -->
-  <path d="M 512 240 C 646 238, 742 332, 740 462 C 738 594, 642 688, 512 688 C 382 688, 286 594, 284 462 C 282 332, 378 242, 512 240 Z"
-        fill="#f5f0e6"/>
-  <g clip-path="url(#wifeHeadClip)">
-    <path d="M 690 278 C 722 440, 672 604, 518 656 C 414 688, 326 648, 280 598 L 320 720 L 760 720 L 760 270 Z"
-          fill="#1a1618" opacity="0.12"/>
-    <path d="M 276 418 C 318 398, 444 344, 512 268 C 460 228, 344 238, 276 340 Z"
-          fill="#bcc1cb" stroke="#1a1618" stroke-width="13" stroke-linejoin="round"/>
-    <path d="M 748 418 C 706 398, 580 344, 512 268 C 564 228, 680 238, 748 340 Z"
-          fill="#bcc1cb" stroke="#1a1618" stroke-width="13" stroke-linejoin="round"/>
-  </g>
-  <path d="M 512 240 C 646 238, 742 332, 740 462 C 738 594, 642 688, 512 688 C 382 688, 286 594, 284 462 C 282 332, 378 242, 512 240 Z"
-        fill="none" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <ellipse cx="384" cy="516" rx="52" ry="34" fill="url(#wifeCheek)"/>
-  <ellipse cx="640" cy="516" rx="52" ry="34" fill="url(#wifeCheek)"/>
-  <path d="M 382 470 C 402 430, 452 430, 470 470" fill="none" stroke="#1a1618" stroke-width="15" stroke-linecap="round"/>
-  <path d="M 554 470 C 572 430, 622 430, 642 470" fill="none" stroke="#1a1618" stroke-width="15" stroke-linecap="round"/>
-  <path d="M 448 548 C 482 596, 542 596, 576 548" fill="none" stroke="#1a1618" stroke-width="15" stroke-linecap="round"/>
+  <!-- Poignant Black Diagonal Mourning Ribbon in Bottom-Right Corner (exact sec_05 detail!) -->
+  <polygon points="736,1024 1024,736 1024,846 846,1024" fill="#171416"/>
 </svg>

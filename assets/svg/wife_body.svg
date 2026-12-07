@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <pattern id="ribbedKnit" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#e0b226"/>
+      <line x1="11" y1="0" x2="11" y2="22" stroke="#c79914" stroke-width="3.5" opacity="0.55"/>
+    </pattern>
+    <clipPath id="wifeTorsoClip">
+      <path d="M 512 110
+               C 662 114, 772 288, 796 544
+               C 816 764, 728 906, 512 906
+               C 296 906, 208 764, 228 544
+               C 252 288, 362 110, 512 110 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Purple Blouse Base -->
+  <path d="M 512 110
+           C 662 114, 772 288, 796 544
+           C 816 764, 728 906, 512 906
+           C 296 906, 208 764, 228 544
+           C 252 288, 362 110, 512 110 Z"
+        fill="#8c5c91"/>
+
+  <g clip-path="url(#wifeTorsoClip)">
+    <!-- White Top Collar Button on Purple Blouse -->
+    <circle cx="486" cy="242" r="20" fill="#faf6ee" stroke="#1e1718" stroke-width="10"/>
+
+    <!-- Left Ribbed Yellow Cardigan Panel -->
+    <path d="M 190 100 L 424 100 C 440 340, 456 600, 474 872 L 190 820 Z"
+          fill="url(#ribbedKnit)" stroke="#1e1718" stroke-width="14" stroke-linejoin="round"/>
+    <!-- Left Patch Pocket -->
+    <path d="M 248 634 L 368 656 L 358 770 L 238 746 Z"
+          fill="#d9a91c" stroke="#1e1718" stroke-width="12" stroke-linejoin="round"/>
+
+    <!-- Right Ribbed Yellow Cardigan Panel -->
+    <path d="M 834 100 L 600 100 C 584 340, 568 600, 550 872 L 834 820 Z"
+          fill="url(#ribbedKnit)" stroke="#1e1718" stroke-width="14" stroke-linejoin="round"/>
+    <!-- Right Patch Pocket -->
+    <path d="M 776 634 L 656 656 L 666 770 L 786 746 Z"
+          fill="#d9a91c" stroke="#1e1718" stroke-width="12" stroke-linejoin="round"/>
+
+    <!-- 3 White Cardigan Buttons along Right Placket -->
+    <circle cx="592" cy="496" r="18" fill="#faf6ee" stroke="#1e1718" stroke-width="9"/>
+    <circle cx="584" cy="596" r="18" fill="#faf6ee" stroke="#1e1718" stroke-width="9"/>
+    <circle cx="576" cy="696" r="18" fill="#faf6ee" stroke="#1e1718" stroke-width="9"/>
+
+    <!-- Subtle Bottom-Right Cel Shadow -->
+    <path d="M 744 180 C 770 460, 740 760, 512 856 C 360 900, 260 860, 210 810 L 200 940 L 840 940 L 840 160 Z"
+          fill="#1e1718" opacity="0.12"/>
+  </g>
+
+  <!-- Main Thick Ink Outline -->
+  <path d="M 512 110
+           C 662 114, 772 288, 796 544
+           C 816 764, 728 906, 512 906
+           C 296 906, 208 764, 228 544
+           C 252 288, 362 110, 512 110 Z"
+        fill="none" stroke="#1e1718" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,32 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
-  <defs>
-    <radialGradient id="phoneGlow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#332a1d" stop-opacity="0.78"/>
-      <stop offset="60%" stop-color="#151924" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#0d1018" stop-opacity="1"/>
-    </radialGradient>
-    <linearGradient id="redBtnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#e34444"/>
-      <stop offset="100%" stop-color="#b52222"/>
-    </linearGradient>
-  </defs>
-  <rect width="1080" height="1920" fill="url(#phoneGlow)"/>
-  <text x="68" y="88" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="48" fill="#e5e9f0">6:00</text>
-  <g fill="#e5e9f0">
-    <rect x="812" y="72" width="12" height="18" rx="3"/>
-    <rect x="832" y="62" width="12" height="28" rx="3"/>
-    <rect x="852" y="52" width="12" height="38" rx="3"/>
-    <rect x="872" y="42" width="12" height="48" rx="3"/>
-    <rect x="912" y="48" width="84" height="40" rx="8" fill="none" stroke="#e5e9f0" stroke-width="5"/>
-    <rect x="920" y="56" width="58" height="24" rx="4" fill="#63cf72"/>
-    <rect x="1000" y="60" width="8" height="16" rx="2"/>
+  <rect width="1080" height="1920" fill="#161b26"/>
+  <!-- Top signal & battery -->
+  <g fill="#dce3ef">
+    <rect x="78" y="88" width="14" height="20" rx="3"/><rect x="100" y="78" width="14" height="30" rx="3"/>
+    <rect x="122" y="66" width="14" height="42" rx="3"/><rect x="144" y="54" width="14" height="54" rx="3"/>
+    <rect x="900" y="58" width="90" height="44" rx="8" fill="none" stroke="#dce3ef" stroke-width="6"/>
+    <rect x="910" y="68" width="60" height="24" rx="4" fill="#dce3ef"/>
   </g>
-  <circle cx="540" cy="790" r="286" fill="none" stroke="#f0c13c" stroke-width="7" opacity="0.55"/>
-  <circle cx="540" cy="790" r="342" fill="none" stroke="#f0c13c" stroke-width="5" opacity="0.28"/>
-  <circle cx="540" cy="790" r="398" fill="none" stroke="#f0c13c" stroke-width="4" opacity="0.12"/>
-  <circle cx="540" cy="790" r="244" fill="#e8dac2" stroke="#f0c13c" stroke-width="14"/>
-  <circle cx="540" cy="1648" r="126" fill="#090b10" opacity="0.55"/>
-  <circle cx="540" cy="1636" r="126" fill="url(#redBtnGrad)" stroke="#1a1618" stroke-width="8"/>
-  <path d="M 454 1624 C 498 1582, 582 1582, 626 1624 C 638 1636, 636 1656, 620 1662 L 592 1670 C 580 1672, 570 1664, 568 1652 L 564 1634 C 548 1628, 532 1628, 516 1634 L 512 1652 C 510 1664, 500 1672, 488 1670 L 460 1662 C 444 1656, 442 1636, 454 1624 Z"
+  <text x="540" y="290" font-family="DejaVu Sans, sans-serif" font-size="74" fill="#d8dfea" text-anchor="middle">Calling...</text>
+  <text x="540" y="510" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="210" fill="#ffffff" text-anchor="middle">MY</text>
+  <text x="540" y="720" font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="210" fill="#ffffff" text-anchor="middle">WIFE</text>
+
+  <!-- White Ring for Circular Wife Avatar -->
+  <circle cx="540" cy="1120" r="248" fill="#ffffff" stroke="#ffffff" stroke-width="18"/>
+
+  <!-- Red Hang-Up Button -->
+  <circle cx="540" cy="1620" r="134" fill="#d93026" stroke="#ffffff" stroke-width="10"/>
+  <path d="M 454 1612 C 498 1570, 582 1570, 626 1612 C 638 1624, 636 1644, 620 1650 L 592 1658 C 580 1660, 570 1652, 568 1640 L 564 1622 C 548 1616, 532 1616, 516 1622 L 512 1640 C 510 1652, 500 1660, 488 1658 L 460 1650 C 444 1644, 442 1624, 454 1612 Z"
         fill="#ffffff"/>
 </svg>

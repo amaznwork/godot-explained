@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+
+  <defs>
+    <radialGradient id="wCheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f28c92" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f28c92" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="348" cy="642" rx="68" ry="44" fill="url(#wCheek)"/>
+  <ellipse cx="676" cy="642" rx="68" ry="44" fill="url(#wCheek)"/>
+
+  <path d="M 386 472 C 414 446, 462 446, 488 468" fill="none" stroke="#1e1718" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 536 468 C 562 446, 610 446, 638 472" fill="none" stroke="#1e1718" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 386 568 C 418 584, 456 584, 486 568" fill="none" stroke="#1e1718" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 538 568 C 568 584, 606 584, 638 568" fill="none" stroke="#1e1718" stroke-width="18" stroke-linecap="round"/>
+</svg>
