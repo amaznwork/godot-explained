@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/living_room_3d.gd" id="1_living_room"]
 [ext_resource type="Script" path="res://scripts/clock_face_2d.gd" id="2_clock_2d"]
@@ -6,45 +6,12 @@
 
 [sub_resource type="Environment" id="Environment_warm_room"]
 background_mode = 1
-background_color = Color(0.06, 0.09, 0.16, 1)
+background_color = Color(0.05, 0.08, 0.15, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.95, 0.84, 0.70, 1)
-ambient_light_energy = 0.38
-tonemap_mode = 2
-tonemap_exposure = 0.92
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cord"]
-albedo_color = Color(0.14, 0.12, 0.11, 1)
-roughness = 0.8
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_cord"]
-material = SubResource("StandardMaterial3D_cord")
-top_radius = 0.008
-bottom_radius = 0.008
-height = 0.68
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shade"]
-albedo_color = Color(0.96, 0.87, 0.70, 1)
-roughness = 0.85
-emission_enabled = true
-emission = Color(1, 0.82, 0.52, 1)
-emission_energy_multiplier = 0.45
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_shade"]
-material = SubResource("StandardMaterial3D_shade")
-top_radius = 0.08
-bottom_radius = 0.28
-height = 0.24
-radial_segments = 32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bulb"]
-shading_mode = 0
-albedo_color = Color(1, 0.94, 0.78, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_bulb"]
-material = SubResource("StandardMaterial3D_bulb")
-radius = 0.055
-height = 0.11
+ambient_light_color = Color(0.96, 0.84, 0.68, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 3
+tonemap_exposure = 1.02
 
 [node name="LivingRoom3D" type="Node3D"]
 script = ExtResource("1_living_room")
@@ -98,33 +65,22 @@ preprocess = 5.0
 visibility_aabb = AABB(-3.5, -3.5, -2, 7, 4.5, 4)
 
 [node name="PendantLamp" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10, 2.52, -0.85)
-
-[node name="LampCord" type="MeshInstance3D" parent="PendantLamp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
-mesh = SubResource("CylinderMesh_cord")
-
-[node name="LampShade" type="MeshInstance3D" parent="PendantLamp"]
-mesh = SubResource("CylinderMesh_shade")
-
-[node name="LampBulb" type="MeshInstance3D" parent="PendantLamp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
-mesh = SubResource("SphereMesh_bulb")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10, 3.20, -0.85)
 
 [node name="WarmOmniLight" type="OmniLight3D" parent="PendantLamp"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
-light_color = Color(1, 0.83, 0.62, 1)
-light_energy = 1.45
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
+light_color = Color(1, 0.84, 0.64, 1)
+light_energy = 1.85
 shadow_enabled = true
-shadow_bias = 0.04
-shadow_blur = 2.2
-omni_range = 8.5
-omni_attenuation = 1.15
+shadow_bias = 0.035
+shadow_blur = 2.6
+omni_range = 9.0
+omni_attenuation = 1.12
 
 [node name="CoolWindowFill" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.75, -2.10)
 light_color = Color(0.55, 0.72, 0.96, 1)
-light_energy = 0.45
+light_energy = 0.48
 shadow_enabled = false
-omni_range = 4.5
-omni_attenuation = 1.4
+omni_range = 4.8
+omni_attenuation = 1.35
