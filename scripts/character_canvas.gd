@@ -105,8 +105,8 @@ func _draw() -> void:
 	# 3. Torso (white shirt, grey vest, suspenders, red bow tie)
 	_draw_torso(cx, shoulder_y, hip_pos.y, w, stroke)
 
-	# 4. Neck
-	draw_line(Vector2(cx, neck_pos.y + 8.0), Vector2(head_center.x, head_center.y + head_r * 0.85), OUTLINE_COLOR, 14.0, true)
+	# 4. Neck (clean seamless connection between head and shirt collar)
+	draw_line(Vector2(cx, shoulder_y + 16.0), Vector2(head_center.x, head_center.y + head_r * 0.78), OUTLINE_COLOR, 16.0, true)
 
 	# 5. Head, side grey hair, white eyebrows, expressive eyes & mouth
 	_draw_head(head_center, head_r, stroke)
@@ -128,13 +128,13 @@ func _draw() -> void:
 func _draw_legs(hip: Vector2, limb_w: float, stroke: float) -> void:
 	if seated_pose:
 		# Seated legs facing slightly right toward the table
-		var l_hip := hip + Vector2(-24.0, 12.0)
-		var l_knee := l_hip + Vector2(118.0, 12.0)
-		var l_ankle := l_knee + Vector2(14.0, 158.0)
+		var l_hip := hip + Vector2(-18.0, -4.0)
+		var l_knee := l_hip + Vector2(114.0, 4.0)
+		var l_ankle := l_knee + Vector2(12.0, 178.0)
 
-		var r_hip := hip + Vector2(24.0, 16.0)
-		var r_knee := r_hip + Vector2(128.0, 18.0)
-		var r_ankle := r_knee + Vector2(18.0, 154.0)
+		var r_hip := hip + Vector2(22.0, 0.0)
+		var r_knee := r_hip + Vector2(124.0, 10.0)
+		var r_ankle := r_knee + Vector2(16.0, 174.0)
 
 		# Back leg
 		_draw_leg_segment(l_hip, l_knee, l_ankle, limb_w, stroke)

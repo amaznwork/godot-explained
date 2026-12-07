@@ -9,9 +9,9 @@ background_mode = 1
 background_color = Color(0.06, 0.09, 0.16, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.95, 0.84, 0.70, 1)
-ambient_light_energy = 0.55
+ambient_light_energy = 0.38
 tonemap_mode = 2
-tonemap_exposure = 1.05
+tonemap_exposure = 0.92
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cord"]
 albedo_color = Color(0.14, 0.12, 0.11, 1)
@@ -114,7 +114,7 @@ mesh = SubResource("SphereMesh_bulb")
 [node name="WarmOmniLight" type="OmniLight3D" parent="PendantLamp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
 light_color = Color(1, 0.83, 0.62, 1)
-light_energy = 2.15
+light_energy = 1.45
 shadow_enabled = true
 shadow_bias = 0.04
 shadow_blur = 2.2

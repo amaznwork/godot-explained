@@ -144,13 +144,13 @@ func _enter_shot_1() -> void:
 	phone_prop.position = PHONE_TABLE_POS
 	phone_prop.rotation_degrees = PHONE_TABLE_ROT
 
-	camera.fov = 42.0
+	camera.fov = 45.0
 
 
 func _animate_shot_1(u: float) -> void:
 	var eased: float = _smoothstep(u)
-	var cam_pos := Vector3(-0.56, 1.32, 1.48).lerp(Vector3(-0.46, 1.26, 1.18), eased)
-	var look_target := Vector3(-0.44, 1.08, -0.82).lerp(Vector3(-0.34, 1.04, -0.82), eased)
+	var cam_pos := Vector3(-0.34, 1.24, 1.98).lerp(Vector3(-0.30, 1.18, 1.66), eased)
+	var look_target := Vector3(-0.44, 0.94, -0.82).lerp(Vector3(-0.36, 0.92, -0.82), eased)
 	camera.look_at_from_position(cam_pos, look_target, Vector3.UP)
 
 	# Trigger gentle seated hand gesture & tender smile midway through Shot 1
@@ -181,18 +181,18 @@ func _animate_shot_2(u: float) -> void:
 	if u < 0.52:
 		# Phase 2A: Pan across the snowy window, table, and yellow sweater on right chair
 		var p: float = _smoothstep(u / 0.52)
-		var cam_pos := Vector3(-0.36, 1.34, 1.38).lerp(Vector3(0.95, 1.48, 0.72), p)
-		var look_target := Vector3(0.25, 1.22, -1.35).lerp(Vector3(1.18, 1.28, -1.15), p)
-		camera.fov = lerpf(42.0, 40.0, p)
+		var cam_pos := Vector3(-0.28, 1.28, 1.64).lerp(Vector3(0.95, 1.46, 0.85), p)
+		var look_target := Vector3(0.25, 1.20, -1.35).lerp(Vector3(1.18, 1.24, -1.10), p)
+		camera.fov = lerpf(45.0, 42.0, p)
 		camera.look_at_from_position(cam_pos, look_target, Vector3.UP)
 	else:
 		# Phase 2B: Smooth glide & zoom directly into the framed portrait of the wife
 		var p: float = _smoothstep((u - 0.52) / 0.48)
-		var start_pos := Vector3(0.95, 1.48, 0.72)
-		var end_pos := portrait_pos + Vector3(-0.20, 0.02, 1.05)
+		var start_pos := Vector3(0.95, 1.46, 0.85)
+		var end_pos := portrait_pos + Vector3(-0.22, 0.02, 1.15)
 		var cam_pos := start_pos.lerp(end_pos, p)
-		var look_target := Vector3(1.18, 1.28, -1.15).lerp(portrait_pos, p)
-		camera.fov = lerpf(40.0, 32.0, p)
+		var look_target := Vector3(1.18, 1.24, -1.10).lerp(portrait_pos, p)
+		camera.fov = lerpf(42.0, 34.0, p)
 		camera.look_at_from_position(cam_pos, look_target, Vector3.UP)
 
 
@@ -219,9 +219,9 @@ func _animate_shot_3(u: float, local_t: float) -> void:
 	phone_prop.rotation_degrees = Vector3(sin(local_t * 0.9) * 1.2, cos(local_t * 0.7) * 1.8, 1.5)
 
 	var eased: float = _smoothstep(u)
-	var cam_z: float = lerpf(0.93, 0.87, eased)
-	var cam_pos := Vector3(PHONE_CLOSEUP_POS.x + sway_x * 0.4, PHONE_CLOSEUP_POS.y + 0.004, cam_z)
-	var look_target := phone_prop.position + Vector3(0.0, -0.005, 0.0)
+	var cam_z: float = lerpf(1.06, 0.98, eased)
+	var cam_pos := Vector3(PHONE_CLOSEUP_POS.x + sway_x * 0.4, PHONE_CLOSEUP_POS.y - 0.015, cam_z)
+	var look_target := phone_prop.position + Vector3(0.0, -0.020, 0.0)
 	camera.fov = 34.0
 	camera.look_at_from_position(cam_pos, look_target, Vector3.UP)
 

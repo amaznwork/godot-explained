@@ -12,7 +12,7 @@ script = ExtResource("1_director")
 [node name="LivingRoom3D" parent="." instance=ExtResource("2_living_room")]
 
 [node name="CharacterRig" parent="." instance=ExtResource("3_character_rig")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.16, -0.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, -0.05, -0.82)
 
 [node name="PhoneProp" parent="." instance=ExtResource("4_phone_prop")]
 transform = Transform3D(0.913545, 0, -0.406737, 0, 1, 0, 0.406737, 0, 0.913545, -0.04, 0.778, -0.78)
