@@ -1,0 +1,127 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/phone_prop.gd" id="1_phone_prop"]
+[ext_resource type="Script" path="res://scripts/phone_screen_2d.gd" id="2_phone_screen"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.12, 0.13, 0.16, 1)
+roughness = 0.45
+metallic = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_phone_body"]
+material = SubResource("StandardMaterial3D_body")
+size = Vector3(0.088, 0.172, 0.011)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bezel"]
+albedo_color = Color(0.06, 0.06, 0.08, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_speaker"]
+material = SubResource("StandardMaterial3D_bezel")
+size = Vector3(0.022, 0.003, 0.002)
+
+[sub_resource type="QuadMesh" id="QuadMesh_screen"]
+size = Vector2(0.080, 0.152)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_stand"]
+albedo_color = Color(0.42, 0.27, 0.17, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand_base"]
+material = SubResource("StandardMaterial3D_wood_stand")
+size = Vector3(0.098, 0.014, 0.085)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand_lip"]
+material = SubResource("StandardMaterial3D_wood_stand")
+size = Vector3(0.098, 0.018, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand_back"]
+material = SubResource("StandardMaterial3D_wood_stand")
+size = Vector3(0.082, 0.105, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hand_white"]
+shading_mode = 0
+albedo_color = Color(0.98, 0.97, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hand_outline"]
+shading_mode = 0
+albedo_color = Color(0.08, 0.08, 0.10, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_finger"]
+material = SubResource("StandardMaterial3D_hand_white")
+radius = 0.012
+height = 0.052
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wrist"]
+material = SubResource("StandardMaterial3D_hand_outline")
+radius = 0.014
+height = 0.12
+
+[node name="PhoneProp" type="Node3D"]
+script = ExtResource("1_phone_prop")
+
+[node name="ScreenViewport" type="SubViewport" parent="."]
+transparent_bg = false
+msaa_2d = 2
+size = Vector2i(540, 960)
+render_target_update_mode = 4
+
+[node name="PhoneScreen2D" type="Control" parent="ScreenViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_phone_screen")
+
+[node name="PhonePivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 0.095, 0)
+
+[node name="BodyMesh" type="MeshInstance3D" parent="PhonePivot"]
+mesh = SubResource("BoxMesh_phone_body")
+
+[node name="SpeakerSlot" type="MeshInstance3D" parent="PhonePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.080, 0.0056)
+mesh = SubResource("BoxMesh_speaker")
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="PhonePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.002, 0.0060)
+mesh = SubResource("QuadMesh_screen")
+
+[node name="HandHolder" type="Node3D" parent="PhonePivot"]
+visible = false
+
+[node name="Thumb" type="MeshInstance3D" parent="PhonePivot/HandHolder"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, -0.044, -0.025, 0.008)
+mesh = SubResource("CapsuleMesh_finger")
+
+[node name="FingerTop" type="MeshInstance3D" parent="PhonePivot/HandHolder"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.046, 0.025, -0.004)
+mesh = SubResource("CapsuleMesh_finger")
+
+[node name="FingerMid" type="MeshInstance3D" parent="PhonePivot/HandHolder"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.046, -0.002, -0.004)
+mesh = SubResource("CapsuleMesh_finger")
+
+[node name="FingerLow" type="MeshInstance3D" parent="PhonePivot/HandHolder"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.045, -0.029, -0.004)
+mesh = SubResource("CapsuleMesh_finger")
+
+[node name="SleeveArm" type="MeshInstance3D" parent="PhonePivot/HandHolder"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, -0.02, -0.125, -0.015)
+mesh = SubResource("CapsuleMesh_wrist")
+
+[node name="TableStand" type="Node3D" parent="."]
+
+[node name="StandBase" type="MeshInstance3D" parent="TableStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007, -0.012)
+mesh = SubResource("BoxMesh_stand_base")
+
+[node name="StandLip" type="MeshInstance3D" parent="TableStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0.024)
+mesh = SubResource("BoxMesh_stand_lip")
+
+[node name="StandBack" type="MeshInstance3D" parent="TableStand"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0.056, -0.024)
+mesh = SubResource("BoxMesh_stand_back")

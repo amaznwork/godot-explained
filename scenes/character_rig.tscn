@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/character_rig.gd" id="1_char_rig"]
+[ext_resource type="Script" path="res://scripts/character_canvas.gd" id="2_char_canvas"]
+
+[node name="CharacterRig" type="Node3D"]
+script = ExtResource("1_char_rig")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+msaa_2d = 2
+size = Vector2i(768, 1024)
+render_target_update_mode = 4
+
+[node name="CharacterCanvas" type="Control" parent="SubViewport"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_char_canvas")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+pixel_size = 0.00148
+billboard = 2
+shaded = false
+transparent = true
+texture_filter = 1

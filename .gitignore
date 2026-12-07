@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Exported PNG frame sequences
+renders/
+
+# OS files
+.DS_Store
+Thumbs.db
