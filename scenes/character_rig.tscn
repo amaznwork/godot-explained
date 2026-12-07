@@ -8,22 +8,91 @@ script = ExtResource("1_char_rig")
 
 [node name="SubViewport" type="SubViewport" parent="."]
 transparent_bg = true
-msaa_2d = 2
-size = Vector2i(768, 1024)
+size = Vector2i(1024, 1280)
 render_target_update_mode = 4
 
-[node name="CharacterCanvas" type="Control" parent="SubViewport"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="CharacterCanvas" type="Node2D" parent="SubViewport"]
 script = ExtResource("2_char_canvas")
+
+[node name="LeftArmLine" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="LeftHandSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas"]
+scale = Vector2(0.032, 0.032)
+
+[node name="BackLegOutline" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BackLegFill" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BackShoeLine" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="FrontLegOutline" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="FrontLegFill" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="FrontShoeLine" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="NeckLine" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="BodySprite" type="Sprite2D" parent="SubViewport/CharacterCanvas"]
+position = Vector2(490, 665)
+scale = Vector2(0.215, 0.215)
+
+[node name="HeadPivot" type="Node2D" parent="SubViewport/CharacterCanvas"]
+position = Vector2(490, 342)
+
+[node name="HeadSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas/HeadPivot"]
+scale = Vector2(0.178, 0.178)
+
+[node name="EyesSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas/HeadPivot"]
+scale = Vector2(0.178, 0.178)
+
+[node name="MouthSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas/HeadPivot"]
+scale = Vector2(0.178, 0.178)
+
+[node name="RightArmLine" type="Line2D" parent="SubViewport/CharacterCanvas"]
+antialiased = true
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="RightHandSprite" type="Sprite2D" parent="SubViewport/CharacterCanvas"]
+scale = Vector2(0.032, 0.032)
 
 [node name="Sprite3D" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
-pixel_size = 0.00148
+pixel_size = 0.00120
 billboard = 2
 shaded = false
 transparent = true

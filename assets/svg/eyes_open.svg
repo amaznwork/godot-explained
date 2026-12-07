@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+
+  <defs>
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f28585" stop-opacity="0.52"/>
+      <stop offset="62%" stop-color="#f28585" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f28585" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Diffused Rosy Cheeks -->
+  <ellipse cx="352" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
+  <ellipse cx="708" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
+
+  <!-- Left & Right Thick Curved White Eyebrows -->
+  <path d="M 332 426 C 368 386, 444 384, 476 410 C 484 426, 474 446, 456 444 C 422 430, 372 432, 344 452 C 326 454, 322 438, 332 426 Z"
+        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 728 426 C 692 386, 616 384, 584 410 C 576 426, 586 446, 604 444 C 638 430, 688 432, 716 452 C 734 454, 738 438, 728 426 Z"
+        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Left Expressive Eye + Specular Highlights -->
+  <path d="M 418 468 C 446 468, 464 494, 462 526 C 460 558, 442 582, 416 580 C 388 578, 372 554, 374 522 C 376 490, 392 468, 418 468 Z"
+        fill="#1a1618"/>
+  <circle cx="404" cy="502" r="14" fill="#ffffff"/>
+  <circle cx="430" cy="542" r="6" fill="#ffffff" opacity="0.85"/>
+
+  <!-- Right Expressive Eye + Specular Highlights -->
+  <path d="M 642 468 C 670 468, 688 494, 686 526 C 684 558, 666 582, 640 580 C 612 578, 596 554, 598 522 C 600 490, 616 468, 642 468 Z"
+        fill="#1a1618"/>
+  <circle cx="628" cy="502" r="14" fill="#ffffff"/>
+  <circle cx="654" cy="542" r="6" fill="#ffffff" opacity="0.85"/>
+</svg>

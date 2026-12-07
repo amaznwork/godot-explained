@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+
+  <defs>
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f28585" stop-opacity="0.52"/>
+      <stop offset="62%" stop-color="#f28585" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f28585" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Diffused Rosy Cheeks -->
+  <ellipse cx="352" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
+  <ellipse cx="708" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
+
+  <!-- Gently Raised Warm White Eyebrows -->
+  <path d="M 332 414 C 370 370, 446 368, 478 398 C 486 414, 476 434, 458 432 C 424 416, 374 418, 344 438 C 326 440, 322 426, 332 414 Z"
+        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 728 414 C 690 370, 614 368, 582 398 C 574 414, 584 434, 602 432 C 636 416, 686 418, 716 438 C 734 440, 738 426, 728 414 Z"
+        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Joyful Curved Happy Eyes -->
+  <path d="M 366 534 C 386 486, 448 486, 468 534"
+        fill="none" stroke="#1a1618" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 592 534 C 612 486, 674 486, 694 534"
+        fill="none" stroke="#1a1618" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

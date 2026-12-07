@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+
+  <defs>
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f28585" stop-opacity="0.52"/>
+      <stop offset="62%" stop-color="#f28585" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f28585" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Diffused Rosy Cheeks -->
+  <ellipse cx="352" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
+  <ellipse cx="708" cy="574" rx="74" ry="50" fill="url(#cheekGrad)"/>
+
+  <!-- High Arched Surprised Eyebrows -->
+  <path d="M 330 388 C 368 334, 446 332, 478 370 C 484 388, 472 406, 454 402 C 422 382, 374 384, 344 412 C 326 414, 320 400, 330 388 Z"
+        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 730 388 C 692 334, 614 332, 582 370 C 576 388, 588 406, 606 402 C 638 382, 686 384, 716 412 C 734 414, 740 400, 730 388 Z"
+        fill="#ffffff" stroke="#1a1618" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Wide Expressive Eyes -->
+  <ellipse cx="418" cy="522" rx="54" ry="66" fill="#1a1618"/>
+  <circle cx="400" cy="494" r="19" fill="#ffffff"/>
+  <circle cx="436" cy="544" r="8" fill="#ffffff" opacity="0.85"/>
+
+  <ellipse cx="642" cy="522" rx="54" ry="66" fill="#1a1618"/>
+  <circle cx="624" cy="494" r="19" fill="#ffffff"/>
+  <circle cx="660" cy="544" r="8" fill="#ffffff" opacity="0.85"/>
+</svg>

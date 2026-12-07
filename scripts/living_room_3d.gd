@@ -1,11 +1,14 @@
 extends Node3D
 class_name LivingRoom3D
-## Stylized warm 3D living room powered by Kenney Furniture Kit CC0 (.glb) 3D models
-## enhanced with procedural warm wood textures, soft shadows (OmniLight3D), ACES tonemapping,
-## falling snow GPUParticles3D, 2D-driven wall clock (6:00), and framed wife portrait.
+## Stylized warm 3D living room powered by Kenney Furniture Kit CC0 (.glb) models
+## and 2048x2048 SVG-rendered vector PNG textures (wallpaper, wood planks, wall clock, wife portrait)
+## with warm #ffb36b OmniLight3D soft shadows, cool nocturnal window light, and ACES tonemapping.
 
-@onready var clock_viewport: SubViewport = $ClockViewport
-@onready var portrait_viewport: SubViewport = $PortraitViewport
+const TEX_WALLPAPER := preload("res://assets/textures/wallpaper_pattern.png")
+const TEX_WOOD_PLANKS := preload("res://assets/textures/wood_planks.png")
+const TEX_WALL_CLOCK := preload("res://assets/textures/wall_clock.png")
+const TEX_WIFE_PORTRAIT := preload("res://assets/characters/wife_portrait.png")
+
 @onready var snow_particles: GPUParticles3D = $OutsideWindow/SnowParticles
 @onready var room_geometry: Node3D = $RoomGeometry
 @onready var furniture_root: Node3D = $Furniture
@@ -13,17 +16,15 @@ class_name LivingRoom3D
 @onready var outside_root: Node3D = $OutsideWindow
 @onready var pendant_lamp_root: Node3D = $PendantLamp
 
-var portrait_world_position: Vector3 = Vector3(2.22, 1.94, -2.18)
+var portrait_world_position: Vector3 = Vector3(2.24, 1.94, -2.19)
 
-var _warm_wood_tex: ImageTexture
 var _warm_wood_mat: StandardMaterial3D
 var _chair_wood_mat: StandardMaterial3D
 
 
 func _ready() -> void:
-	_warm_wood_tex = _create_warm_wood_texture()
-	_warm_wood_mat = _make_triplanar_wood_mat(Color(0.86, 0.64, 0.44), 0.72, 1.6)
-	_chair_wood_mat = _make_triplanar_wood_mat(Color(0.92, 0.72, 0.50), 0.74, 1.8)
+	_warm_wood_mat = _make_triplanar_wood_mat(Color(0.82, 0.78, 0.74), 0.70, 1.2)
+	_chair_wood_mat = _make_triplanar_wood_mat(Color(0.88, 0.84, 0.78), 0.72, 1.4)
 
 	_build_room_shell()
 	_build_window_and_outside()
@@ -34,14 +35,12 @@ func _ready() -> void:
 
 
 func _build_room_shell() -> void:
-	var wallpaper_tex := _create_wallpaper_texture()
-	var floor_tex := _create_wood_floor_texture()
 	var rug_tex := _create_multicolor_rug_texture()
 
-	var wall_mat := _make_matte_mat(Color(1.0, 1.0, 1.0), 0.92, wallpaper_tex, Vector3(4.0, 2.5, 1.0))
-	var wainscot_mat := _make_matte_mat(Color(0.36, 0.44, 0.50), 0.85)
-	var trim_mat := _make_matte_mat(Color(0.28, 0.35, 0.41), 0.78)
-	var floor_mat := _make_matte_mat(Color(1.0, 1.0, 1.0), 0.74, floor_tex, Vector3(4.0, 4.0, 1.0))
+	var wall_mat := _make_matte_mat(Color(1.0, 1.0, 1.0), 0.90, TEX_WALLPAPER, Vector3(4.0, 2.4, 1.0))
+	var wainscot_mat := _make_matte_mat(Color(0.35, 0.43, 0.50), 0.84)
+	var trim_mat := _make_matte_mat(Color(0.27, 0.34, 0.41), 0.76)
+	var floor_mat := _make_matte_mat(Color(0.96, 0.90, 0.84), 0.68, TEX_WOOD_PLANKS, Vector3(3.2, 3.2, 1.0))
 	var ceiling_mat := _make_matte_mat(Color(0.93, 0.89, 0.82), 0.95)
 
 	# Floor & ceiling
@@ -70,7 +69,7 @@ func _build_room_shell() -> void:
 	_add_box(room_geometry, "WainscotRight", Vector3(0.04, 0.84, 5.2), Vector3(3.185, 0.42, 0.1), wainscot_mat)
 	_add_box(room_geometry, "RailRight", Vector3(0.065, 0.055, 5.2), Vector3(3.18, 0.855, 0.1), trim_mat)
 
-	# Kenney 3D Round Rug (rugRound.glb) with warm multicolor braided rug texture
+	# Kenney 3D Round Rug (rugRound.glb) with warm multicolor braided texture
 	var rug_mat := StandardMaterial3D.new()
 	rug_mat.albedo_texture = rug_tex
 	rug_mat.roughness = 0.95
@@ -91,7 +90,7 @@ func _build_room_shell() -> void:
 func _build_window_and_outside() -> void:
 	var frame_mat := _warm_wood_mat
 	var glass_mat := StandardMaterial3D.new()
-	glass_mat.albedo_color = Color(0.68, 0.80, 0.95, 0.16)
+	glass_mat.albedo_color = Color(0.68, 0.80, 0.95, 0.15)
 	glass_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	glass_mat.roughness = 0.12
 	glass_mat.metallic = 0.05
@@ -185,7 +184,7 @@ func _build_window_and_outside() -> void:
 
 
 func _build_furniture_from_kenney_glbs() -> void:
-	# 1. Kenney Wooden Table (table.glb) with warm wood texture, tabletop aligned at Y = 0.77m
+	# 1. Kenney Wooden Table (table.glb) with SVG wood grain texture
 	_spawn_glb_centered(
 		furniture_root,
 		"WoodenTableGLB",
@@ -196,8 +195,7 @@ func _build_furniture_from_kenney_glbs() -> void:
 		_warm_wood_mat
 	)
 
-	# Cozy ceramic coffee mug on the table
-	var mug_cream := _make_matte_mat(Color(0.94, 0.89, 0.80), 0.45)
+	var mug_cream := _make_matte_mat(Color(0.94, 0.89, 0.80), 0.42)
 	var mug := MeshInstance3D.new()
 	mug.name = "CoffeeMug"
 	var mug_mesh := CylinderMesh.new()
@@ -209,7 +207,7 @@ func _build_furniture_from_kenney_glbs() -> void:
 	mug.position = Vector3(-0.24, 0.818, -0.98)
 	furniture_root.add_child(mug)
 
-	# 2. Left Wooden Chair (Kenney chair.glb) for the elderly man
+	# 2. Left Wooden Chair (Kenney chair.glb)
 	_spawn_glb_centered(
 		furniture_root,
 		"LeftChairGLB",
@@ -220,7 +218,7 @@ func _build_furniture_from_kenney_glbs() -> void:
 		_chair_wood_mat
 	)
 
-	# 3. Right Wooden Chair (Kenney chair.glb) + wife's yellow sweater draped over backrest
+	# 3. Right Wooden Chair (Kenney chair.glb) + wife's yellow sweater
 	var right_chair := _spawn_glb_centered(
 		furniture_root,
 		"RightChairGLB",
@@ -263,7 +261,7 @@ func _build_furniture_from_kenney_glbs() -> void:
 		sleeve.rotation_degrees = Vector3(-10.0, 0.0, side * 12.0)
 		sweater.add_child(sleeve)
 
-	# 4. White Cast-Iron Radiator on the left wall built from Kenney paneling.glb fins
+	# 4. White Cast-Iron Radiator built from Kenney paneling.glb fins
 	var rad_mat := _make_matte_mat(Color(0.92, 0.90, 0.87), 0.55)
 	var rad_root := Node3D.new()
 	rad_root.name = "WhiteRadiatorGLB"
@@ -282,7 +280,7 @@ func _build_furniture_from_kenney_glbs() -> void:
 			rad_mat
 		)
 
-	# 5. Cozy potted plant (Kenney pottedPlant.glb) & vintage radio on low bookcase in back-right corner
+	# 5. Potted plant, low bookcase, and vintage radio in back-right corner
 	_spawn_glb_centered(
 		furniture_root,
 		"PottedPlantGLB",
@@ -311,19 +309,19 @@ func _build_furniture_from_kenney_glbs() -> void:
 
 
 func _build_wall_decor_from_kenney_glbs() -> void:
-	var frame_wood_mat := _make_triplanar_wood_mat(Color(0.72, 0.50, 0.34), 0.70, 2.2)
+	var frame_wood_mat := _make_triplanar_wood_mat(Color(0.72, 0.54, 0.38), 0.68, 2.0)
 
-	# 1. Round Wall Clock showing 6:00 (left-back wall above radiator)
+	# 1. Round Wall Clock showing 6:00 (2048px SVG-rendered wall_clock.png)
 	var clock_root := Node3D.new()
 	clock_root.name = "WallClock"
-	clock_root.position = Vector3(-1.62, 2.08, -2.36)
+	clock_root.position = Vector3(-1.58, 2.06, -2.36)
 	wall_decor_root.add_child(clock_root)
 
 	var clock_body := MeshInstance3D.new()
 	var body_cyl := CylinderMesh.new()
 	body_cyl.top_radius = 0.245
 	body_cyl.bottom_radius = 0.245
-	body_cyl.height = 0.055
+	body_cyl.height = 0.052
 	body_cyl.radial_segments = 48
 	clock_body.mesh = body_cyl
 	clock_body.material_override = frame_wood_mat
@@ -332,14 +330,14 @@ func _build_wall_decor_from_kenney_glbs() -> void:
 
 	var clock_face := Sprite3D.new()
 	clock_face.name = "ClockFaceSprite"
-	clock_face.texture = clock_viewport.get_texture()
-	clock_face.pixel_size = 0.00095
+	clock_face.texture = TEX_WALL_CLOCK
+	clock_face.pixel_size = 0.000248
 	clock_face.shaded = false
 	clock_face.transparent = true
-	clock_face.position = Vector3(0.0, 0.0, 0.030)
+	clock_face.position = Vector3(0.0, 0.0, 0.028)
 	clock_root.add_child(clock_face)
 
-	# 2. Wall Shelf built from Kenney kitchenCabinetUpperLow.glb with warm wood texture
+	# 2. Wall Shelf (Kenney kitchenCabinetUpperLow.glb) + Kenney 3D Books (books.glb)
 	var shelf_root := Node3D.new()
 	shelf_root.name = "WallShelf"
 	shelf_root.position = Vector3(2.02, 1.62, -2.23)
@@ -355,7 +353,6 @@ func _build_wall_decor_from_kenney_glbs() -> void:
 		_warm_wood_mat
 	)
 
-	# 3. Kenney 3D Books (books.glb) resting on the left side of the wall shelf
 	_spawn_glb_centered(
 		shelf_root,
 		"BooksClusterA",
@@ -373,15 +370,15 @@ func _build_wall_decor_from_kenney_glbs() -> void:
 		Vector3(0.0, -8.0, 0.0)
 	)
 
-	# 4. Framed Portrait of the Wife resting on the right side of the shelf
+	# 3. Framed Portrait of the Wife (2048px SVG-rendered wife_portrait.png)
 	var portrait_frame := Node3D.new()
 	portrait_frame.name = "WifePortraitFrame"
 	portrait_frame.position = Vector3(0.22, 0.315, 0.04)
 	portrait_frame.rotation_degrees = Vector3(-5.0, -10.0, 0.0)
 	shelf_root.add_child(portrait_frame)
 
-	var fw: float = 0.36
-	var fh: float = 0.46
+	var fw: float = 0.40
+	var fh: float = 0.42
 	_add_box(portrait_frame, "Backing", Vector3(fw, fh, 0.022), Vector3(0.0, 0.0, -0.012), frame_wood_mat)
 	_add_box(portrait_frame, "RailTop", Vector3(fw + 0.04, 0.032, 0.034), Vector3(0.0, fh * 0.5 + 0.008, 0.0), frame_wood_mat)
 	_add_box(portrait_frame, "RailBot", Vector3(fw + 0.04, 0.032, 0.034), Vector3(0.0, -fh * 0.5 - 0.008, 0.0), frame_wood_mat)
@@ -395,8 +392,8 @@ func _build_wall_decor_from_kenney_glbs() -> void:
 	portrait_mesh.mesh = p_quad
 	var p_mat := StandardMaterial3D.new()
 	p_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	p_mat.albedo_texture = portrait_viewport.get_texture()
-	p_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	p_mat.albedo_texture = TEX_WIFE_PORTRAIT
+	p_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	portrait_mesh.material_override = p_mat
 	portrait_mesh.position = Vector3(0.0, 0.0, 0.004)
 	portrait_frame.add_child(portrait_mesh)
@@ -405,13 +402,12 @@ func _build_wall_decor_from_kenney_glbs() -> void:
 
 
 func _build_pendant_lamp_from_glb() -> void:
-	# Kenney Ceiling Pendant Lamp (lampSquareCeiling.glb) hanging from ceiling at Y = 3.20
 	var lamp_mat := StandardMaterial3D.new()
 	lamp_mat.albedo_color = Color(0.96, 0.88, 0.72, 1.0)
 	lamp_mat.roughness = 0.80
 	lamp_mat.emission_enabled = true
-	lamp_mat.emission = Color(1.0, 0.83, 0.55, 1.0)
-	lamp_mat.emission_energy_multiplier = 0.45
+	lamp_mat.emission = Color(1.0, 0.78, 0.48, 1.0)
+	lamp_mat.emission_energy_multiplier = 0.55
 
 	_spawn_glb_centered(
 		pendant_lamp_root,
@@ -528,77 +524,8 @@ func _apply_material_recursive(node: Node, mat: Material) -> void:
 
 
 # ------------------------------------------------------------------------------
-# Procedural Texture Generators (Warm Wood, Wallpaper, Rug, Curtains, Night Sky)
+# Lightweight Procedural Accent Textures (Rug, Curtain, Night Sky, Snowflake)
 # ------------------------------------------------------------------------------
-
-func _create_warm_wood_texture() -> ImageTexture:
-	var w := 256
-	var h := 256
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	for y in range(h):
-		for x in range(w):
-			var u: float = float(x) / float(w)
-			var v: float = float(y) / float(h)
-			var grain: float = sin(v * 68.0 + sin(u * 14.0) * 1.8) * 0.055
-			var fine: float = sin(v * 180.0 + u * 12.0) * 0.02
-			var knot: float = exp(-pow((u - 0.35) * 7.0, 2.0) - pow((v - 0.52) * 10.0, 2.0)) * -0.10
-			var delta: float = grain + fine + knot
-			var col := Color(
-				clampf(0.58 + delta, 0.0, 1.0),
-				clampf(0.37 + delta * 0.72, 0.0, 1.0),
-				clampf(0.22 + delta * 0.48, 0.0, 1.0),
-				1.0
-			)
-			img.set_pixel(x, y, col)
-	return ImageTexture.create_from_image(img)
-
-
-func _create_wallpaper_texture() -> ImageTexture:
-	var w := 128
-	var h := 128
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	var base := Color(0.95, 0.89, 0.79, 1.0)
-	var stripe := Color(0.91, 0.84, 0.72, 1.0)
-	var motif := Color(0.86, 0.78, 0.66, 1.0)
-
-	for y in range(h):
-		for x in range(w):
-			var c: Color = stripe if ((x % 32) < 4) else base
-			var dx: int = absi((x % 32) - 18)
-			var dy: int = absi((y % 32) - 16)
-			if dx + dy <= 4:
-				c = motif
-			img.set_pixel(x, y, c)
-	return ImageTexture.create_from_image(img)
-
-
-func _create_wood_floor_texture() -> ImageTexture:
-	var w := 256
-	var h := 256
-	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	var plank_h := 32
-
-	for y in range(h):
-		var plank_idx: int = int(y / plank_h)
-		var local_y: int = y % plank_h
-		var plank_tint: float = 0.94 + float((plank_idx * 37) % 13) * 0.01
-		for x in range(w):
-			var seam_x: int = (x + plank_idx * 91) % 128
-			var is_seam: bool = (local_y <= 1 or seam_x <= 1)
-			var grain: float = sin(float(x) * 0.08 + float(plank_idx) * 2.1 + sin(float(y) * 0.35) * 1.4) * 0.035
-			var col: Color
-			if is_seam:
-				col = Color(0.36, 0.22, 0.13, 1.0)
-			else:
-				col = Color(
-					clampf(0.64 * plank_tint + grain, 0.0, 1.0),
-					clampf(0.43 * plank_tint + grain * 0.7, 0.0, 1.0),
-					clampf(0.26 * plank_tint + grain * 0.4, 0.0, 1.0),
-					1.0
-				)
-			img.set_pixel(x, y, col)
-	return ImageTexture.create_from_image(img)
-
 
 func _create_multicolor_rug_texture() -> ImageTexture:
 	var s := 256
@@ -630,18 +557,11 @@ func _create_checkered_curtain_texture() -> ImageTexture:
 	var cream := Color(0.96, 0.92, 0.84, 1.0)
 	var red_soft := Color(0.80, 0.40, 0.34, 1.0)
 	var red_deep := Color(0.64, 0.24, 0.20, 1.0)
-
 	for y in range(s):
 		var row_band: bool = ((y / 16) % 2) == 0
 		for x in range(s):
 			var col_band: bool = ((x / 16) % 2) == 0
-			var c: Color
-			if row_band and col_band:
-				c = red_deep
-			elif row_band or col_band:
-				c = red_soft
-			else:
-				c = cream
+			var c: Color = red_deep if (row_band and col_band) else (red_soft if (row_band or col_band) else cream)
 			img.set_pixel(x, y, c)
 	return ImageTexture.create_from_image(img)
 
@@ -687,7 +607,7 @@ func _create_snowflake_texture() -> ImageTexture:
 func _make_triplanar_wood_mat(tint: Color, roughness: float, scale_factor: float) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = tint
-	mat.albedo_texture = _warm_wood_tex
+	mat.albedo_texture = TEX_WOOD_PLANKS
 	mat.roughness = roughness
 	mat.metallic = 0.0
 	mat.uv1_triplanar = true

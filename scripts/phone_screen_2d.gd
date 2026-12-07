@@ -1,7 +1,11 @@
 extends Control
 class_name PhoneScreen2D
-## Procedural 2D smartphone call & voicemail screen rendered into a SubViewport.
-## Supports "calling" ("Calling MY WIFE") and "voicemail" ("VOICEMAIL GREETING") modes.
+## Vector-illustrated 2D smartphone call & voicemail interface built from SVG-rendered PNGs
+## (phone_screen_calling.png + circular-clipped wife_portrait.png) and animated UI equalizer bars.
+## Zero _draw() calls.
+
+const TEX_PHONE_BG := preload("res://assets/textures/phone_screen_calling.png")
+const TEX_WIFE := preload("res://assets/characters/wife_portrait.png")
 
 @export_enum("calling", "voicemail") var screen_mode: String = "calling"
 
@@ -9,32 +13,114 @@ var elapsed_time: float = 0.0
 var voicemail_time: float = 0.0
 var voice_energy: float = 0.0
 
-var _font_regular: Font
-var _font_bold: FontVariation
+var _bg_rect: TextureRect
+var _status_badge: PanelContainer
+var _status_label: Label
+var _caller_label: Label
+var _timer_label: Label
+var _eq_bars: Array[Panel] = []
+var _eq_center_y: float = 626.0
+var _eq_max_h: float = 128.0
 
 
 func _ready() -> void:
-	_font_regular = ThemeDB.fallback_font
-	_font_bold = FontVariation.new()
-	_font_bold.base_font = _font_regular
-	_font_bold.variation_embolden = 0.65
-	queue_redraw()
+	_build_ui()
+	_refresh_mode_labels()
 
 
-func _process(delta: float) -> void:
-	elapsed_time += delta
-	if screen_mode == "voicemail":
-		voicemail_time += delta
-		# Simulated warm speech cadence with natural syllable bursts and brief pauses
-		var phrase_gate: float = 1.0 if fmod(voicemail_time, 2.35) < 1.85 else 0.14
-		var syll_a: float = absf(sin(voicemail_time * 9.5))
-		var syll_b: float = absf(sin(voicemail_time * 15.2 + 1.1))
-		var syll_c: float = 0.5 + 0.5 * sin(voicemail_time * 4.3)
-		var target_energy: float = clampf((0.28 + 0.72 * (syll_a * 0.55 + syll_b * 0.45) * syll_c) * phrase_gate, 0.08, 1.0)
-		voice_energy = lerpf(voice_energy, target_energy, clampf(delta * 14.0, 0.0, 1.0))
-	else:
-		voice_energy = lerpf(voice_energy, 0.35 + 0.25 * sin(elapsed_time * 3.2), clampf(delta * 8.0, 0.0, 1.0))
-	queue_redraw()
+func _build_ui() -> void:
+	# 1. High-res SVG-rendered phone interface background
+	_bg_rect = TextureRect.new()
+	_bg_rect.texture = TEX_PHONE_BG
+	_bg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_bg_rect.stretch_mode = TextureRect.STRETCH_SCALE
+	_bg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_bg_rect)
+
+	var bold_font := FontVariation.new()
+	bold_font.base_font = ThemeDB.fallback_font
+	bold_font.variation_embolden = 0.65
+
+	# 2. Header status pill ("Calling..." vs "VOICEMAIL GREETING")
+	_status_badge = PanelContainer.new()
+	_status_badge.position = Vector2(46.0, 108.0)
+	_status_badge.size = Vector2(448.0, 56.0)
+	add_child(_status_badge)
+
+	_status_label = Label.new()
+	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var status_ls := LabelSettings.new()
+	status_ls.font = bold_font
+	status_ls.font_size = 28
+	status_ls.font_color = Color(0.98, 0.84, 0.32, 1.0)
+	_status_label.label_settings = status_ls
+	_status_badge.add_child(_status_label)
+
+	# 3. Bold "MY WIFE" title
+	_caller_label = Label.new()
+	_caller_label.text = "MY WIFE"
+	_caller_label.position = Vector2(20.0, 172.0)
+	_caller_label.size = Vector2(500.0, 72.0)
+	_caller_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_caller_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var caller_ls := LabelSettings.new()
+	caller_ls.font = bold_font
+	caller_ls.font_size = 56
+	caller_ls.font_color = Color(1.0, 1.0, 1.0, 1.0)
+	_caller_label.label_settings = caller_ls
+	add_child(_caller_label)
+
+	# 4. Circular-clipped Wife Portrait inside the SVG golden ring (ring center in 540x960 = (270, 395), radius ~118)
+	var avatar_clip := Panel.new()
+	var av_d: float = 236.0
+	avatar_clip.position = Vector2(270.0 - av_d * 0.5, 395.0 - av_d * 0.5)
+	avatar_clip.size = Vector2(av_d, av_d)
+	avatar_clip.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	var clip_style := StyleBoxFlat.new()
+	clip_style.bg_color = Color(1.0, 1.0, 1.0, 1.0)
+	clip_style.set_corner_radius_all(int(av_d * 0.5))
+	avatar_clip.add_theme_stylebox_override("panel", clip_style)
+	add_child(avatar_clip)
+
+	var wife_tex := TextureRect.new()
+	wife_tex.texture = TEX_WIFE
+	wife_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wife_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	wife_tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+	avatar_clip.add_child(wife_tex)
+
+	# 5. Animated yellow audio equalizer bars (15 rounded capsule Panels)
+	var bar_count: int = 15
+	var total_w: float = 416.0
+	var spacing: float = total_w / float(bar_count)
+	var bar_w: float = spacing * 0.56
+	var start_x: float = 270.0 - total_w * 0.5
+
+	for i in range(bar_count):
+		var bar := Panel.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.98, 0.81, 0.22, 1.0)
+		sb.set_corner_radius_all(int(bar_w * 0.5))
+		bar.add_theme_stylebox_override("panel", sb)
+		var bx: float = start_x + spacing * (float(i) + 0.5) - bar_w * 0.5
+		bar.position = Vector2(bx, _eq_center_y - 12.0)
+		bar.size = Vector2(bar_w, 24.0)
+		add_child(bar)
+		_eq_bars.append(bar)
+
+	# 6. Voicemail timer label
+	_timer_label = Label.new()
+	_timer_label.text = "0:00"
+	_timer_label.position = Vector2(120.0, 704.0)
+	_timer_label.size = Vector2(300.0, 44.0)
+	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var timer_ls := LabelSettings.new()
+	timer_ls.font = ThemeDB.fallback_font
+	timer_ls.font_size = 28
+	timer_ls.font_color = Color(0.86, 0.88, 0.92, 0.88)
+	_timer_label.label_settings = timer_ls
+	add_child(_timer_label)
 
 
 func set_mode(new_mode: String) -> void:
@@ -42,184 +128,63 @@ func set_mode(new_mode: String) -> void:
 		screen_mode = new_mode
 		if screen_mode == "voicemail":
 			voicemail_time = 0.0
-		queue_redraw()
+		_refresh_mode_labels()
 
 
-func _draw() -> void:
-	var w: float = size.x
-	var h: float = size.y
-	var cx: float = w * 0.5
-
-	# Deep warm-slate smartphone background
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.09, 0.11, 0.15, 1.0))
-
-	# Soft warm radial ambient glow behind avatar
-	var glow_center := Vector2(cx, h * 0.40)
-	draw_circle(glow_center, w * 0.52, Color(0.22, 0.20, 0.16, 0.35))
-	draw_circle(glow_center, w * 0.36, Color(0.32, 0.27, 0.16, 0.28))
-
-	# Top status bar
-	_draw_status_bar(w)
-
-	# Header text depending on mode
-	if screen_mode == "calling":
-		_draw_centered_text("Calling...", Vector2(cx, h * 0.155), 34, Color(0.82, 0.85, 0.90, 0.92), _font_regular)
-		_draw_centered_text("MY WIFE", Vector2(cx, h * 0.225), 62, Color(1.0, 1.0, 1.0, 1.0), _font_bold)
-	else:
-		# Voicemail pill badge
-		var pill_w: float = w * 0.82
-		var pill_h: float = 56.0
-		var pill_rect := Rect2(cx - pill_w * 0.5, h * 0.115, pill_w, pill_h)
-		draw_rect(pill_rect, Color(0.96, 0.78, 0.22, 0.20))
-		draw_rect(pill_rect, Color(0.96, 0.78, 0.22, 0.90), false, 3.0)
-		_draw_centered_text("VOICEMAIL GREETING", Vector2(cx, h * 0.153), 30, Color(0.98, 0.84, 0.32, 1.0), _font_bold)
-		_draw_centered_text("MY WIFE", Vector2(cx, h * 0.225), 56, Color(1.0, 1.0, 1.0, 1.0), _font_bold)
-
-	# Circular avatar + pulsing rings
-	var avatar_center := Vector2(cx, h * 0.42)
-	var avatar_r: float = w * 0.23
-
-	# Animated yellow concentric wave rings around avatar
-	var ring_count: int = 3
-	for i in range(ring_count):
-		var phase: float = fmod(elapsed_time * 0.75 + float(i) / float(ring_count), 1.0)
-		var ring_r: float = avatar_r * (1.06 + phase * 0.55)
-		var ring_alpha: float = (1.0 - phase) * (0.65 if screen_mode == "voicemail" else 0.45)
-		draw_arc(avatar_center, ring_r, 0.0, TAU, 72, Color(0.97, 0.80, 0.24, ring_alpha), 5.0, true)
-
-	_draw_wife_avatar(avatar_center, avatar_r)
-
-	# Yellow audio equalizer bars
-	var eq_y: float = h * 0.655
-	_draw_audio_waves(Vector2(cx, eq_y), w * 0.76, h * 0.13)
-
-	# Timer text in voicemail mode
-	if screen_mode == "voicemail":
-		var secs: int = int(voicemail_time)
-		var timer_str := "0:%02d" % secs
-		_draw_centered_text(timer_str, Vector2(cx, h * 0.755), 30, Color(0.84, 0.86, 0.90, 0.85), _font_regular)
-
-	# Red hang-up button
-	_draw_hangup_button(Vector2(cx, h * 0.86), w * 0.13)
-
-
-func _draw_status_bar(w: float) -> void:
-	var bar_y: float = 42.0
-	var fg := Color(0.92, 0.93, 0.96, 0.90)
-	draw_string(_font_bold, Vector2(34.0, bar_y), "6:00", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, fg)
-
-	# Signal bars
-	for i in range(4):
-		var bh: float = 8.0 + float(i) * 4.5
-		var bx: float = w - 135.0 + float(i) * 10.0
-		draw_rect(Rect2(bx, bar_y - bh, 6.0, bh), fg)
-
-	# Battery outline + fill
-	var bat_rect := Rect2(w - 82.0, bar_y - 20.0, 44.0, 20.0)
-	draw_rect(bat_rect, fg, false, 2.5)
-	draw_rect(Rect2(bat_rect.position + Vector2(4.0, 4.0), Vector2(30.0, 12.0)), Color(0.45, 0.86, 0.50, 0.95))
-	draw_rect(Rect2(bat_rect.end.x, bar_y - 14.0, 4.0, 8.0), fg)
-
-
-func _draw_wife_avatar(center: Vector2, r: float) -> void:
-	var outline := Color(0.08, 0.08, 0.10, 1.0)
-
-	# Warm pastel circle background
-	draw_circle(center, r, Color(0.95, 0.88, 0.76, 1.0))
-
-	# Yellow cardigan shoulders clipped visually inside lower circle
-	var sh_pts := PackedVector2Array([
-		center + Vector2(-r * 0.66, r * 0.72),
-		center + Vector2(-r * 0.45, r * 0.42),
-		center + Vector2(r * 0.45, r * 0.42),
-		center + Vector2(r * 0.66, r * 0.72),
-		center + Vector2(0.0, r * 0.96),
-	])
-	draw_colored_polygon(sh_pts, Color(0.90, 0.72, 0.24, 1.0))
-	draw_polyline(sh_pts, outline, 4.0, true)
-
-	# Silver hair bun + side puffs
-	var hair_col := Color(0.84, 0.86, 0.89, 1.0)
-	var hc := center + Vector2(0.0, -r * 0.06)
-	var hr: float = r * 0.46
-	draw_circle(hc + Vector2(0.0, -hr * 1.0), hr * 0.42, hair_col)
-	draw_arc(hc + Vector2(0.0, -hr * 1.0), hr * 0.42, 0.0, TAU, 36, outline, 4.0, true)
-	draw_circle(hc + Vector2(-hr * 0.76, -hr * 0.06), hr * 0.40, hair_col)
-	draw_arc(hc + Vector2(-hr * 0.76, -hr * 0.06), hr * 0.40, 0.0, TAU, 36, outline, 4.0, true)
-	draw_circle(hc + Vector2(hr * 0.76, -hr * 0.06), hr * 0.40, hair_col)
-	draw_arc(hc + Vector2(hr * 0.76, -hr * 0.06), hr * 0.40, 0.0, TAU, 36, outline, 4.0, true)
-
-	# White round head + black outline
-	draw_circle(hc, hr, Color(1.0, 1.0, 1.0, 1.0))
-	draw_arc(hc, hr, 0.0, TAU, 56, outline, 4.5, true)
-
-	# Rosy cheeks
-	draw_circle(hc + Vector2(-hr * 0.46, hr * 0.14), hr * 0.14, Color(0.95, 0.65, 0.65, 0.55))
-	draw_circle(hc + Vector2(hr * 0.46, hr * 0.14), hr * 0.14, Color(0.95, 0.65, 0.65, 0.55))
-
-	# Happy smiling curved eyes
-	var ey: float = hc.y - hr * 0.02
-	var edx: float = hr * 0.34
-	var er: float = hr * 0.16
-	draw_arc(Vector2(hc.x - edx, ey + er * 0.35), er, deg_to_rad(205.0), deg_to_rad(335.0), 18, outline, 4.0, true)
-	draw_arc(Vector2(hc.x + edx, ey + er * 0.35), er, deg_to_rad(205.0), deg_to_rad(335.0), 18, outline, 4.0, true)
-
-	# Gentle smile
-	draw_arc(hc + Vector2(0.0, hr * 0.16), hr * 0.28, deg_to_rad(25.0), deg_to_rad(155.0), 24, outline, 4.0, true)
-
-	# Outer crisp gold/white circular frame
-	draw_arc(center, r, 0.0, TAU, 72, Color(0.97, 0.80, 0.24, 0.95), 7.0, true)
-	draw_arc(center, r + 4.0, 0.0, TAU, 72, outline, 3.0, true)
-
-
-func _draw_audio_waves(center: Vector2, total_w: float, max_h: float) -> void:
-	var bar_count: int = 15
-	var spacing: float = total_w / float(bar_count)
-	var bar_w: float = spacing * 0.54
-	var yellow := Color(0.98, 0.81, 0.22, 1.0)
-	var yellow_hi := Color(1.0, 0.91, 0.48, 1.0)
-
-	for i in range(bar_count):
-		var norm_x: float = (float(i) / float(bar_count - 1)) * 2.0 - 1.0
-		var bell_env: float = clampf(1.0 - norm_x * norm_x * 0.72, 0.22, 1.0)
-		var bar_amp: float
-		if screen_mode == "voicemail":
-			var harmonic: float = 0.5 + 0.5 * sin(elapsed_time * (11.0 + float(i) * 1.35) + float(i) * 0.9)
-			var harmonic2: float = 0.5 + 0.5 * cos(elapsed_time * (6.5 + float(bar_count - i) * 0.8))
-			bar_amp = clampf((0.15 + 0.85 * voice_energy * (harmonic * 0.65 + harmonic2 * 0.35)) * bell_env, 0.10, 1.0)
-		else:
-			# Gentle calling pulse wave
-			var wave: float = 0.5 + 0.5 * sin(elapsed_time * 4.5 - float(i) * 0.45)
-			bar_amp = clampf((0.18 + 0.48 * wave) * bell_env, 0.12, 0.72)
-
-		var bh: float = maxf(14.0, max_h * bar_amp)
-		var bx: float = center.x - total_w * 0.5 + spacing * (float(i) + 0.5) - bar_w * 0.5
-		var by: float = center.y - bh * 0.5
-
-		# Rounded capsule bar (rect + top/bottom circles)
-		var col: Color = yellow.lerp(yellow_hi, bar_amp * 0.45)
-		var cap_r: float = bar_w * 0.5
-		draw_rect(Rect2(bx, by + cap_r, bar_w, maxf(0.0, bh - bar_w)), col)
-		draw_circle(Vector2(bx + cap_r, by + cap_r), cap_r, col)
-		draw_circle(Vector2(bx + cap_r, by + bh - cap_r), cap_r, col)
-
-
-func _draw_hangup_button(center: Vector2, r: float) -> void:
-	var red := Color(0.88, 0.22, 0.22, 1.0)
-	var dark_red := Color(0.62, 0.12, 0.12, 1.0)
-	draw_circle(center + Vector2(0.0, 5.0), r, dark_red)
-	draw_circle(center, r, red)
-	draw_arc(center, r, 0.0, TAU, 56, Color(0.08, 0.08, 0.10, 0.85), 4.0, true)
-
-	# Crisp white downward phone handset icon
-	var white := Color(1.0, 1.0, 1.0, 1.0)
-	draw_arc(center + Vector2(0.0, r * 0.28), r * 0.48, deg_to_rad(210.0), deg_to_rad(330.0), 24, white, 12.0, true)
-	draw_circle(center + Vector2(-r * 0.40, r * 0.04), r * 0.15, white)
-	draw_circle(center + Vector2(r * 0.40, r * 0.04), r * 0.15, white)
-
-
-func _draw_centered_text(text: String, pos: Vector2, font_size: int, col: Color, font: Font) -> void:
-	if font == null:
+func _refresh_mode_labels() -> void:
+	if _status_label == null or _status_badge == null:
 		return
-	var txt_size: Vector2 = font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, font_size)
-	draw_string(font, Vector2(pos.x - txt_size.x * 0.5, pos.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, col)
+	var sb := StyleBoxFlat.new()
+	sb.set_corner_radius_all(12)
+	if screen_mode == "voicemail":
+		_status_label.text = "VOICEMAIL GREETING"
+		_status_label.label_settings.font_color = Color(0.99, 0.85, 0.32, 1.0)
+		sb.bg_color = Color(0.96, 0.78, 0.22, 0.18)
+		sb.border_color = Color(0.96, 0.78, 0.22, 0.88)
+		sb.set_border_width_all(3)
+		_timer_label.visible = true
+	else:
+		_status_label.text = "Calling..."
+		_status_label.label_settings.font_color = Color(0.84, 0.87, 0.92, 0.94)
+		sb.bg_color = Color(0.0, 0.0, 0.0, 0.0)
+		sb.set_border_width_all(0)
+		_timer_label.visible = false
+	_status_badge.add_theme_stylebox_override("panel", sb)
+
+
+func _process(delta: float) -> void:
+	elapsed_time += delta
+	if screen_mode == "voicemail":
+		voicemail_time += delta
+		var phrase_gate: float = 1.0 if fmod(voicemail_time, 2.35) < 1.85 else 0.14
+		var syll_a: float = absf(sin(voicemail_time * 9.5))
+		var syll_b: float = absf(sin(voicemail_time * 15.2 + 1.1))
+		var syll_c: float = 0.5 + 0.5 * sin(voicemail_time * 4.3)
+		var target_energy: float = clampf((0.28 + 0.72 * (syll_a * 0.55 + syll_b * 0.45) * syll_c) * phrase_gate, 0.08, 1.0)
+		voice_energy = lerpf(voice_energy, target_energy, clampf(delta * 14.0, 0.0, 1.0))
+		if _timer_label != null:
+			_timer_label.text = "0:%02d" % int(voicemail_time)
+	else:
+		voice_energy = lerpf(voice_energy, 0.35 + 0.25 * sin(elapsed_time * 3.2), clampf(delta * 8.0, 0.0, 1.0))
+
+	_animate_eq_bars()
+
+
+func _animate_eq_bars() -> void:
+	var n: int = _eq_bars.size()
+	for i in range(n):
+		var bar: Panel = _eq_bars[i]
+		var norm_x: float = (float(i) / float(n - 1)) * 2.0 - 1.0
+		var bell_env: float = clampf(1.0 - norm_x * norm_x * 0.72, 0.22, 1.0)
+		var amp: float
+		if screen_mode == "voicemail":
+			var h1: float = 0.5 + 0.5 * sin(elapsed_time * (11.0 + float(i) * 1.35) + float(i) * 0.9)
+			var h2: float = 0.5 + 0.5 * cos(elapsed_time * (6.5 + float(n - i) * 0.8))
+			amp = clampf((0.15 + 0.85 * voice_energy * (h1 * 0.65 + h2 * 0.35)) * bell_env, 0.10, 1.0)
+		else:
+			var wave: float = 0.5 + 0.5 * sin(elapsed_time * 4.5 - float(i) * 0.45)
+			amp = clampf((0.18 + 0.48 * wave) * bell_env, 0.12, 0.72)
+
+		var bh: float = maxf(16.0, _eq_max_h * amp)
+		bar.size.y = bh
+		bar.position.y = _eq_center_y - bh * 0.5

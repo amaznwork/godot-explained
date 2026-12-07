@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <path d="M 442 640 C 484 694, 576 694, 618 640"
+        fill="none" stroke="#1a1618" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Gentle cheek-corner dimples -->
+  <path d="M 434 632 C 440 644, 446 650, 452 652" fill="none" stroke="#1a1618" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 626 632 C 620 644, 614 650, 608 652" fill="none" stroke="#1a1618" stroke-width="8" stroke-linecap="round" opacity="0.45"/>
+</svg>

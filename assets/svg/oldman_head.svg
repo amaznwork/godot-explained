@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="headClip">
+      <path d="M 516 176
+               C 708 172, 856 312, 852 504
+               C 848 698, 704 844, 510 842
+               C 316 840, 174 702, 176 508
+               C 178 316, 324 180, 516 176 Z"/>
+    </clipPath>
+    <clipPath id="hairLClip">
+      <path d="M 218 358
+               C 148 340, 92 388, 102 454
+               C 78 486, 86 556, 134 576
+               C 144 620, 194 646, 238 618
+               C 256 540, 248 424, 218 358 Z"/>
+    </clipPath>
+    <clipPath id="hairRClip">
+      <path d="M 808 358
+               C 878 340, 934 388, 924 454
+               C 948 486, 940 556, 892 576
+               C 882 620, 832 646, 788 618
+               C 770 540, 778 424, 808 358 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Left Ear -->
+  <path d="M 192 486 C 138 476, 118 532, 136 582 C 150 618, 190 626, 214 600 Z"
+        fill="#fdfbf7" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 176 526 C 158 534, 156 566, 174 578"
+        fill="none" stroke="#1a1618" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Right Ear -->
+  <path d="M 832 486 C 886 476, 906 532, 888 582 C 874 618, 834 626, 810 600 Z"
+        fill="#fdfbf7" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 848 526 C 866 534, 868 566, 850 578"
+        fill="none" stroke="#1a1618" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Left Grey Side Hair with Volume & Soft Tufts -->
+  <path d="M 218 358
+           C 148 340, 92 388, 102 454
+           C 78 486, 86 556, 134 576
+           C 144 620, 194 646, 238 618
+           C 256 540, 248 424, 218 358 Z"
+        fill="#a3a9b3" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#hairLClip)">
+    <path d="M 90 510 C 130 572, 200 600, 260 590 L 260 660 L 80 660 Z" fill="#1a1618" opacity="0.14"/>
+    <path d="M 122 414 C 154 388, 190 388, 212 408" fill="none" stroke="#dce0e6" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <path d="M 134 468 C 158 456, 184 466, 198 486" fill="none" stroke="#1a1618" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Right Grey Side Hair with Volume & Soft Tufts -->
+  <path d="M 808 358
+           C 878 340, 934 388, 924 454
+           C 948 486, 940 556, 892 576
+           C 882 620, 832 646, 788 618
+           C 770 540, 778 424, 808 358 Z"
+        fill="#a3a9b3" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#hairRClip)">
+    <path d="M 760 520 C 810 576, 880 594, 940 572 L 940 660 L 760 660 Z" fill="#1a1618" opacity="0.14"/>
+    <path d="M 898 412 C 868 388, 832 388, 810 408" fill="none" stroke="#dce0e6" stroke-width="14" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <path d="M 890 468 C 866 456, 840 466, 826 486" fill="none" stroke="#1a1618" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Main Organic Cream Head -->
+  <path d="M 516 176
+           C 708 172, 856 312, 852 504
+           C 848 698, 704 844, 510 842
+           C 316 840, 174 702, 176 508
+           C 178 316, 324 180, 516 176 Z"
+        fill="#fdfbf7"/>
+
+  <!-- Subtle Inner Cel-Shading (12% opacity) & Warm Top Highlight -->
+  <g clip-path="url(#headClip)">
+    <path d="M 796 248
+             C 828 456, 762 722, 520 792
+             C 374 834, 240 784, 180 718
+             L 240 890 L 890 890 L 890 230 Z"
+          fill="#1a1618" opacity="0.12"/>
+    <path d="M 278 278 C 350 218, 460 198, 558 214"
+          fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Crisp Hand-Inked Head Outline -->
+  <path d="M 516 176
+           C 708 172, 856 312, 852 504
+           C 848 698, 704 844, 510 842
+           C 316 840, 174 702, 176 508
+           C 178 316, 324 180, 516 176 Z"
+        fill="none" stroke="#1a1618" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

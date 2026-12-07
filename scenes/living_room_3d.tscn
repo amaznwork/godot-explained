@@ -1,53 +1,21 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/living_room_3d.gd" id="1_living_room"]
-[ext_resource type="Script" path="res://scripts/clock_face_2d.gd" id="2_clock_2d"]
-[ext_resource type="Script" path="res://scripts/wife_portrait_2d.gd" id="3_wife_2d"]
 
 [sub_resource type="Environment" id="Environment_warm_room"]
 background_mode = 1
-background_color = Color(0.05, 0.08, 0.15, 1)
+background_color = Color(0.04, 0.07, 0.14, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.96, 0.84, 0.68, 1)
-ambient_light_energy = 0.42
+ambient_light_color = Color(0.76, 0.82, 0.94, 1)
+ambient_light_energy = 0.34
 tonemap_mode = 3
-tonemap_exposure = 1.02
+tonemap_exposure = 1.04
 
 [node name="LivingRoom3D" type="Node3D"]
 script = ExtResource("1_living_room")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_warm_room")
-
-[node name="ClockViewport" type="SubViewport" parent="."]
-transparent_bg = true
-msaa_2d = 2
-size = Vector2i(512, 512)
-render_target_update_mode = 4
-
-[node name="ClockFace2D" type="Control" parent="ClockViewport"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("2_clock_2d")
-
-[node name="PortraitViewport" type="SubViewport" parent="."]
-transparent_bg = false
-msaa_2d = 2
-size = Vector2i(512, 640)
-render_target_update_mode = 1
-
-[node name="WifePortrait2D" type="Control" parent="PortraitViewport"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("3_wife_2d")
 
 [node name="RoomGeometry" type="Node3D" parent="."]
 
@@ -69,18 +37,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10, 3.20, -0.85)
 
 [node name="WarmOmniLight" type="OmniLight3D" parent="PendantLamp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.78, 0)
-light_color = Color(1, 0.84, 0.64, 1)
-light_energy = 1.85
+light_color = Color(1, 0.701961, 0.419608, 1)
+light_energy = 2.05
 shadow_enabled = true
 shadow_bias = 0.035
-shadow_blur = 2.6
-omni_range = 9.0
-omni_attenuation = 1.12
+shadow_blur = 2.8
+omni_range = 9.5
+omni_attenuation = 1.10
 
-[node name="CoolWindowFill" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.75, -2.10)
-light_color = Color(0.55, 0.72, 0.96, 1)
-light_energy = 0.48
+[node name="CoolWindowSpot" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0.25, 2.05, -2.65)
+light_color = Color(0.435294, 0.635294, 1, 1)
+light_energy = 1.45
 shadow_enabled = false
-omni_range = 4.8
-omni_attenuation = 1.35
+spot_range = 7.5
+spot_attenuation = 1.25
+spot_angle = 58.0
+spot_angle_attenuation = 1.5
